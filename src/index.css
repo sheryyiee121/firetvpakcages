@@ -21,7 +21,7 @@
 
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: #0a0a0a;
+    background: #120A24;
     color: #fff;
     width: 100%;
   }
@@ -60,14 +60,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: #120A24;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #333;
+  background: #3D2A6B;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #0ea5e9;
+  background: #C026D3;
 }

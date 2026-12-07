@@ -1,15 +1,19 @@
 "use client";
 import React from 'react';
+import posterNeon from '../assets/poster-neon.jpg';
+import posterSpace from '../assets/poster-space.jpg';
+import posterFantasy from '../assets/poster-fantasy.jpg';
+import posterOcean from '../assets/poster-ocean.jpg';
 
 const movieSlides = [
-    { src: "https://image.tmdb.org/t/p/w300/qhb1qOilapbapxWQn9jtRCMwXJF.jpg", label: "Wonka" },
-    { src: "https://image.tmdb.org/t/p/w300/iuFNMS8U5cb6xfzi51Dbkovj7vM.jpg", label: "Barbie" },
-    { src: "https://image.tmdb.org/t/p/w300/f496cm9enuEsZkSPzCwnTESEK5s.jpg", label: "Friends" },
-    { src: "https://image.tmdb.org/t/p/w300/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg", label: "Oppenheimer" },
-    { src: "https://image.tmdb.org/t/p/w300/gPbM0MK8CP8A174rmUwGsADNYKD.jpg", label: "Shrek" },
-    { src: "https://image.tmdb.org/t/p/w300/qNBAXBIQlnOThrVvA6mA2B5ggV6.jpg", label: "The Batman" },
-    { src: "https://image.tmdb.org/t/p/w300/pIkRyD18kl4FhoCNQuWxWu5cBLM.jpg", label: "Spider-Man" },
-    { src: "https://image.tmdb.org/t/p/w300/rktDFPbfHfUbArZ6OOOKsXcv0Bm.jpg", label: "The Marvels" }
+    { src: posterNeon, label: "Wonka" },
+    { src: posterSpace, label: "Barbie" },
+    { src: posterFantasy, label: "Friends" },
+    { src: posterOcean, label: "Oppenheimer" },
+    { src: posterNeon, label: "Shrek" },
+    { src: posterSpace, label: "The Batman" },
+    { src: posterFantasy, label: "Spider-Man" },
+    { src: posterOcean, label: "The Marvels" }
 ];
 
 const sportsSlides = [
@@ -36,7 +40,7 @@ export default function Sliders() {
             <style>{`
         .sliders-section {
           width: 100%;
-          background: #000;
+          background: #0E0719;
           padding: 60px 0 50px;
           overflow: hidden;
         }
@@ -84,16 +88,16 @@ export default function Sliders() {
           border-radius: 12px;
           overflow: hidden;
           position: relative;
-          background: #111;
-          border: 1px solid #222;
+          background: #1C1038;
+          border: 1px solid #2E1B52;
           transition: transform 0.3s, box-shadow 0.3s;
           cursor: pointer;
         }
 
         .sport-card:hover {
           transform: scale(1.06);
-          box-shadow: 0 0 20px rgba(59,130,246,0.35);
-          border-color: #3b82f6;
+          box-shadow: 0 0 20px rgba(192,38,211,0.35);
+          border-color: #C026D3;
         }
 
         .sport-card img {
@@ -127,7 +131,7 @@ export default function Sliders() {
         }
 
         .vod-heading span {
-          color: #3b82f6;
+          color: #C026D3;
         }
 
         .seo-hidden {
@@ -149,16 +153,16 @@ export default function Sliders() {
           border-radius: 14px;
           overflow: hidden;
           position: relative;
-          background: #111;
-          border: 1px solid #1a1a1a;
+          background: #1C1038;
+          border: 1px solid #2A1850;
           transition: transform 0.35s, box-shadow 0.35s;
           cursor: pointer;
         }
 
         .movie-card:hover {
           transform: scale(1.07);
-          box-shadow: 0 8px 30px rgba(59,130,246,0.3);
-          border-color: #3b82f6;
+          box-shadow: 0 8px 30px rgba(192,38,211,0.3);
+          border-color: #C026D3;
         }
 
         .movie-card img {
@@ -201,7 +205,7 @@ export default function Sliders() {
         .stat-sub {
           font-family: Arial, sans-serif;
           font-size: 13px;
-          color: #3b82f6;
+          color: #C026D3;
           letter-spacing: 1px;
           margin-top: 4px;
         }

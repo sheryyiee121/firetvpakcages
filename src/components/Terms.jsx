@@ -84,7 +84,7 @@ export default function Terms() {
     }, [])
 
     return (
-        <main className="relative bg-[#0a0a0a] pt-32 pb-24">
+        <main className="relative bg-[#120A24] pt-32 pb-24">
             <SeoHead
                 title="Terms & Conditions | Quick TV Packages"
                 description="Terms and conditions for Quick TV Packages IPTV subscriptions, including our 15-day refund policy if the service does not work."
@@ -93,7 +93,7 @@ export default function Terms() {
 
             <article className="max-w-3xl mx-auto px-6 sm:px-8">
                 <h1 className="text-3xl sm:text-4xl font-black text-white mb-3 leading-tight">Terms &amp; Conditions</h1>
-                <p className="text-gray-500 text-sm mb-10">Last updated: {LAST_UPDATED}</p>
+                <p className="text-[#A79BC9] text-sm mb-10">Last updated: {LAST_UPDATED}</p>
 
                 <div className="space-y-10">
                     {sections.map((section) => (
@@ -105,7 +105,7 @@ export default function Terms() {
                             <h2 className="text-xl font-bold text-white mb-3">{section.heading}</h2>
                             <div className="space-y-4">
                                 {section.paragraphs.map((p, i) => (
-                                    <p key={i} className="text-gray-300 text-base leading-relaxed">
+                                    <p key={i} className="text-[#E3DCF5] text-base leading-relaxed">
                                         {p}
                                     </p>
                                 ))}
