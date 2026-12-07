@@ -54,7 +54,7 @@ export default function Trending() {
           <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12">
             <div className="max-w-2xl">
               <div className="flex items-center gap-3 mb-4">
-                <span className="bg-fuchsia-600 text-white text-[10px] font-black px-2.5 py-1 rounded tracking-wider">TRENDING #1</span>
+                <span className="bg-fuchsia-600 text-white text-[10px] font-black px-2.5 py-1 shape-chip tracking-wider">TRENDING #1</span>
                 <span className="text-white/50 text-sm">{featured.genre}</span>
                 <span className="text-white/50 text-sm">•</span>
                 <span className="text-white/50 text-sm">{featured.year}</span>
@@ -77,11 +77,11 @@ export default function Trending() {
               </div>
 
               <div className="flex flex-wrap gap-3">
-                <a href="#pricing" className="inline-flex items-center gap-2.5 bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500 text-white font-bold px-8 py-4 rounded-2xl ring-1 ring-fuchsia-400/40 transition-all hover:shadow-[0_8px_40px_rgba(217,70,239,0.45)]">
+                <a href="#pricing" className="inline-flex items-center gap-2.5 bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500 text-white font-bold px-8 py-4 shape-btn transition-all hover:drop-shadow-[0_8px_30px_rgba(217,70,239,0.45)]">
                   <Play size={18} className="fill-white" />
                   Watch Now
                 </a>
-                <a href="#pricing" className="inline-flex items-center gap-2.5 bg-white/10 hover:bg-white/15 backdrop-blur text-white font-bold px-8 py-4 rounded-lg transition-all border border-white/10">
+                <a href="#pricing" className="inline-flex items-center gap-2.5 bg-white/10 hover:bg-white/15 backdrop-blur text-white font-bold px-8 py-4 shape-btn transition-all border border-white/10">
                   <ShoppingCart size={18} />
                   Get Subscription
                 </a>
@@ -107,7 +107,7 @@ export default function Trending() {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
             {trendingMovies.map((movie, i) => (
               <div key={i} className="group cursor-pointer">
-                <div className="relative rounded-2xl overflow-hidden aspect-[2/3] mb-3 shadow-lg">
+                <div className="relative shape-media overflow-hidden aspect-[2/3] mb-3 shadow-lg">
                   <img src={movie.img} alt={movie.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy" decoding="async" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
@@ -120,7 +120,7 @@ export default function Trending() {
 
                   {/* Play on hover */}
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
-                    <div className="w-14 h-14 rounded-full bg-fuchsia-600 flex items-center justify-center shadow-[0_0_30px_rgba(192,38,211,0.6)] scale-75 group-hover:scale-100 transition-transform duration-300">
+                    <div className="w-14 h-14 shape-tile bg-fuchsia-600 flex items-center justify-center shadow-[0_0_30px_rgba(192,38,211,0.6)] scale-75 group-hover:scale-100 transition-transform duration-300">
                       <Play size={22} className="text-white ml-1 fill-white" />
                     </div>
                   </div>
@@ -154,12 +154,12 @@ export default function Trending() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {continueWatching.map((show, i) => (
               <div key={i} className="group cursor-pointer">
-                <div className="relative rounded-2xl overflow-hidden aspect-video mb-3 shadow-lg">
+                <div className="relative shape-media overflow-hidden aspect-video mb-3 shadow-lg">
                   <img src={show.img} alt={show.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
 
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                    <div className="w-12 h-12 rounded-full bg-fuchsia-600/90 flex items-center justify-center">
+                    <div className="w-12 h-12 shape-tile bg-fuchsia-600/90 flex items-center justify-center">
                       <Play size={18} className="text-white ml-0.5 fill-white" />
                     </div>
                   </div>
@@ -171,7 +171,7 @@ export default function Trending() {
                     </div>
                   </div>
 
-                  <span className="absolute top-3 right-3 bg-black/60 backdrop-blur text-white text-[10px] font-bold px-2 py-1 rounded">{show.ep}</span>
+                  <span className="absolute top-3 right-3 bg-black/60 backdrop-blur text-white text-[10px] font-bold px-2 py-1 shape-chip">{show.ep}</span>
                 </div>
                 <h4 className="text-white font-bold text-sm group-hover:text-fuchsia-300 transition-colors">{show.title}</h4>
                 <p className="text-[#C9BFE6] text-xs mt-0.5">{show.progress}% watched</p>
@@ -194,7 +194,7 @@ export default function Trending() {
           <div className="flex flex-wrap justify-center gap-6 mb-12">
             {platforms.map((p, i) => (
               <div key={i} className="flex flex-col items-center gap-3 group cursor-pointer">
-                <div className="w-16 h-16 rounded-3xl bg-white/[0.03] border border-white/5 flex items-center justify-center group-hover:border-fuchsia-400/25 group-hover:bg-fuchsia-500/5 transition-all duration-300">
+                <div className="w-16 h-16 shape-tile bg-white/[0.03] border border-white/5 flex items-center justify-center group-hover:border-fuchsia-400/25 group-hover:bg-fuchsia-500/5 transition-all duration-300">
                   <p.icon size={26} className="text-[#A79BC9] group-hover:text-fuchsia-300 transition-colors" />
                 </div>
                 <span className="text-xs text-[#C9BFE6] group-hover:text-[#E3DCF5] transition-colors font-medium">{p.label}</span>
@@ -205,7 +205,7 @@ export default function Trending() {
           <div className="text-center">
             <a
               href="#pricing"
-              className="inline-flex items-center gap-2.5 bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500 text-white font-bold px-10 py-4 rounded-2xl ring-1 ring-fuchsia-400/40 hover:from-fuchsia-400 hover:via-pink-300 hover:to-pink-300 hover:shadow-[0_8px_40px_rgba(217,70,239,0.45)] transition-all duration-300 text-lg"
+              className="inline-flex items-center gap-2.5 bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500 text-white font-bold px-10 py-4 shape-btn hover:from-fuchsia-400 hover:via-pink-300 hover:to-pink-300 hover:drop-shadow-[0_8px_30px_rgba(217,70,239,0.45)] transition-all duration-300 text-lg"
             >
               <ShoppingCart size={20} />
               Get Your Subscription Now

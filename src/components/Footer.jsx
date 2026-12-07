@@ -16,7 +16,7 @@ export default function Footer() {
             </div>
             <a
               href="/pricing"
-              className="bg-white text-fuchsia-700 font-bold px-10 py-4 rounded-2xl hover:bg-fuchsia-50 hover:shadow-[0_8px_30px_rgba(255,255,255,0.25)] transition-all whitespace-nowrap flex items-center gap-2.5 shadow-xl ring-1 ring-white/20"
+              className="bg-white text-fuchsia-700 font-bold px-10 py-4 shape-btn hover:bg-fuchsia-50 hover:drop-shadow-[0_8px_24px_rgba(255,255,255,0.25)] transition-all whitespace-nowrap flex items-center gap-2.5 drop-shadow-xl"
             >
               <Play size={16} className="fill-fuchsia-700" />
               Get Started Now
@@ -30,7 +30,7 @@ export default function Footer() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
           <div className="lg:col-span-1">
             <div className="flex items-center gap-3 mb-5">
-              <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-violet-600 to-fuchsia-700 flex items-center justify-center shadow-[0_0_15px_rgba(192,38,211,0.2)]">
+              <div className="w-11 h-11 shape-tile bg-gradient-to-br from-violet-600 to-fuchsia-700 flex items-center justify-center shadow-[0_0_15px_rgba(192,38,211,0.2)]">
                 <Flame size={22} className="text-white" />
               </div>
               <div className="leading-tight">
@@ -104,7 +104,7 @@ export default function Footer() {
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="w-10 h-10 rounded-2xl bg-white/[0.03] border border-white/5 flex items-center justify-center hover:border-fuchsia-400/25 hover:bg-fuchsia-500/5 transition-all"
+            className="w-10 h-10 shape-tile bg-white/[0.03] border border-white/5 flex items-center justify-center hover:border-fuchsia-400/25 hover:bg-fuchsia-500/5 transition-all"
             aria-label="Scroll to top of page"
           >
             <ArrowUp size={16} className="text-[#C9BFE6]" aria-hidden="true" />

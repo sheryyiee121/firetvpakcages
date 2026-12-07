@@ -39,7 +39,7 @@ export default function Hero() {
       <div className="absolute inset-y-0 right-0 w-full lg:w-[62%] opacity-90 pointer-events-none">
         <div className="absolute inset-0 grid grid-cols-4 gap-2 p-3 sm:p-4 rotate-[-6deg] scale-110 origin-right">
           {wallPosters.concat(wallPosters).slice(0, 16).map((src, i) => (
-            <div key={i} className="relative aspect-[2/3] overflow-hidden rounded-md shadow-[0_12px_40px_rgba(0,0,0,0.65)] ring-1 ring-white/10">
+            <div key={i} className="relative aspect-[2/3] overflow-hidden shape-media shadow-[0_12px_40px_rgba(0,0,0,0.65)] ring-1 ring-white/10">
               <img src={src} alt="" className="h-full w-full max-w-none object-cover" loading={i > 3 ? 'lazy' : 'eager'} decoding="async" referrerPolicy="no-referrer" />
             </div>
           ))}
@@ -48,8 +48,8 @@ export default function Hero() {
 
       {/* Giant TV + apps frame */}
       <div className="absolute right-[-4%] xl:right-[4%] top-1/2 -translate-y-1/2 hidden lg:block w-[min(52vw,720px)] pointer-events-none z-[2]">
-        <div className="relative rounded-[1.4rem] bg-[#1C1038] p-2.5 shadow-[0_40px_120px_rgba(0,0,0,0.85)] ring-1 ring-white/15">
-          <div className="relative overflow-hidden rounded-[1rem] aspect-video">
+        <div className="relative shape-card bg-[#1C1038] p-2.5 shadow-[0_40px_120px_rgba(0,0,0,0.85)] ring-1 ring-white/15">
+          <div className="relative overflow-hidden shape-media aspect-video">
             <img
               src={heroTv}
               alt="Live TV streaming on screen"
@@ -59,14 +59,14 @@ export default function Hero() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-black/20" />
             <div className="absolute top-4 left-4 flex gap-2">
-              <span className="bg-rose-600 text-white text-[10px] font-black px-2 py-1 rounded">LIVE</span>
-              <span className="bg-black/60 text-white text-[10px] font-bold px-2 py-1 rounded">4K</span>
-              <span className="bg-black/60 text-white text-[10px] font-bold px-2 py-1 rounded">8K</span>
+              <span className="bg-rose-600 text-white text-[10px] font-black px-2 py-1 shape-chip">LIVE</span>
+              <span className="bg-black/60 text-white text-[10px] font-bold px-2 py-1 shape-chip">4K</span>
+              <span className="bg-black/60 text-white text-[10px] font-bold px-2 py-1 shape-chip">8K</span>
             </div>
             <div className="absolute bottom-4 left-4 right-4">
               <div className="flex gap-2 mb-3">
                 {['Netflix', 'Prime', 'Disney+', 'Sky', 'Sports'].map((app) => (
-                  <span key={app} className="text-[10px] font-bold tracking-wide text-white/90 bg-white/10 backdrop-blur-sm px-2.5 py-1 rounded-md ring-1 ring-white/15">
+                  <span key={app} className="text-[10px] font-bold tracking-wide text-white/90 bg-white/10 backdrop-blur-sm px-2.5 py-1 shape-chip border border-white/15">
                     {app}
                   </span>
                 ))}
@@ -88,7 +88,7 @@ export default function Hero() {
 
       <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12 pt-32 pb-20">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-fuchsia-400/25 bg-fuchsia-500/5 mb-8">
+          <div className="inline-flex items-center gap-2 px-4 py-2 shape-chip border border-fuchsia-400/25 bg-fuchsia-500/5 mb-8">
             <span className="w-2 h-2 rounded-full bg-fuchsia-600 animate-pulse" />
             <span className="text-fuchsia-300 text-sm font-semibold">Now Streaming in 4K & 8K Ultra HD</span>
           </div>
@@ -110,16 +110,16 @@ export default function Hero() {
           <div className="flex flex-wrap gap-4 mb-14">
             <a
               href="#pricing"
-              className="group inline-flex items-center gap-2.5 bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500 text-white font-bold px-8 py-4 rounded-2xl text-base ring-1 ring-fuchsia-400/40 hover:from-fuchsia-400 hover:via-pink-300 hover:to-pink-300 hover:shadow-[0_8px_40px_rgba(217,70,239,0.45)] transition-all duration-300"
+              className="group inline-flex items-center gap-2.5 bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500 text-white font-bold px-8 py-4 shape-btn text-base hover:from-fuchsia-400 hover:via-pink-300 hover:to-pink-300 hover:drop-shadow-[0_8px_30px_rgba(217,70,239,0.45)] transition-all duration-300"
             >
               View Packages
               <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform" />
             </a>
             <a
               href="#contact"
-              className="group inline-flex items-center gap-2.5 bg-white/5 border border-white/10 text-white font-bold px-8 py-4 rounded-2xl text-base hover:bg-fuchsia-500/10 hover:border-fuchsia-400/40 transition-all duration-300 backdrop-blur-sm"
+              className="group inline-flex items-center gap-2.5 bg-white/5 border border-white/10 text-white font-bold px-8 py-4 shape-btn text-base hover:bg-fuchsia-500/10 hover:border-fuchsia-400/40 transition-all duration-300 backdrop-blur-sm"
             >
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-violet-600 to-pink-500 flex items-center justify-center">
+              <div className="w-8 h-8 shape-tile bg-gradient-to-br from-violet-600 to-pink-500 flex items-center justify-center">
                 <Play size={14} className="text-white ml-0.5 fill-white" />
               </div>
               Contact Us

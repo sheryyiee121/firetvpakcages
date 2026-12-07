@@ -72,7 +72,7 @@ export default function Pricing() {
 
       <div className="relative w-full max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12">
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-fuchsia-500/10 border border-fuchsia-400/25 mb-6">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 shape-chip bg-fuchsia-500/10 border border-fuchsia-400/25 mb-6">
             <span className="text-fuchsia-300 text-xs font-bold uppercase tracking-widest">Firestick • Sky Glass • 4K • 8K</span>
           </div>
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-5">
@@ -90,7 +90,7 @@ export default function Pricing() {
           {plans.map((plan, i) => (
             <div
               key={i}
-              className={`relative rounded-3xl border transition-all duration-500 hover:-translate-y-3 overflow-hidden ${plan.popular
+              className={`relative shape-card border transition-all duration-500 hover:-translate-y-3 overflow-hidden ${plan.popular
                   ? 'bg-gradient-to-b from-violet-700/15 via-violet-900/15 to-transparent border-fuchsia-400/30 shadow-[0_0_60px_rgba(192,38,211,0.1)]'
                   : 'bg-white/[0.02] border-white/5 hover:border-fuchsia-400/20'
                 }`}
@@ -103,10 +103,10 @@ export default function Pricing() {
 
               <div className="relative p-6">
                 {plan.badge && (
-                  <span className="inline-block bg-gradient-to-r from-violet-600 to-pink-500 text-white text-[9px] font-bold px-2.5 py-1 rounded-md mb-3">{plan.badge}</span>
+                  <span className="inline-block bg-gradient-to-r from-violet-600 to-pink-500 text-white text-[9px] font-bold px-2.5 py-1 shape-chip mb-3">{plan.badge}</span>
                 )}
 
-                <div className={`w-11 h-11 rounded-2xl mb-4 flex items-center justify-center ${plan.popular ? 'bg-fuchsia-500/15' : 'bg-white/[0.03]'}`}>
+                <div className={`w-11 h-11 shape-tile mb-4 flex items-center justify-center ${plan.popular ? 'bg-fuchsia-500/15' : 'bg-white/[0.03]'}`}>
                   <plan.icon size={20} className={plan.popular ? 'text-fuchsia-300' : 'text-[#A79BC9]'} />
                 </div>
 
@@ -143,9 +143,9 @@ export default function Pricing() {
                       buttonLocation: `pricing_${plan.name.toLowerCase()}`,
                     })
                   }
-                  className={`block text-center font-bold text-sm py-3.5 rounded-2xl transition-all duration-300 ${plan.popular
-                      ? 'bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500 text-white ring-1 ring-fuchsia-400/40 hover:from-fuchsia-400 hover:via-pink-300 hover:to-pink-300 hover:shadow-[0_8px_30px_rgba(217,70,239,0.4)]'
-                      : 'border border-white/10 text-white hover:bg-fuchsia-500/10 hover:border-fuchsia-400/30 hover:shadow-[0_4px_20px_rgba(217,70,239,0.15)]'
+                  className={`block text-center font-bold text-sm py-3.5 shape-btn transition-all duration-300 ${plan.popular
+                      ? 'bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500 text-white hover:from-fuchsia-400 hover:via-pink-300 hover:to-pink-300 hover:drop-shadow-[0_8px_24px_rgba(217,70,239,0.4)]'
+                      : 'border border-white/10 text-white hover:bg-fuchsia-500/10 hover:border-fuchsia-400/30 hover:drop-shadow-[0_4px_16px_rgba(217,70,239,0.15)]'
                     }`}
                 >
                   {plan.cta}

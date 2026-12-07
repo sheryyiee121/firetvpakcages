@@ -40,7 +40,7 @@ export default function Contact() {
 
       <div className="relative w-full max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12">
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-fuchsia-500/10 border border-fuchsia-400/25 mb-6">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 shape-chip bg-fuchsia-500/10 border border-fuchsia-400/25 mb-6">
             <MessageCircle size={14} className="text-fuchsia-300" />
             <span className="text-fuchsia-300 text-xs font-bold uppercase tracking-widest">Get In Touch</span>
           </div>
@@ -62,7 +62,7 @@ export default function Contact() {
                 { icon: MapPin, label: 'Location', value: 'United Kingdom', href: null },
               ].map((item, i) => (
                 <div key={i} className="flex items-start gap-4 group">
-                  <div className="w-14 h-14 rounded-3xl bg-fuchsia-500/10 border border-fuchsia-400/15 flex items-center justify-center flex-shrink-0 group-hover:bg-fuchsia-500/15 group-hover:border-fuchsia-400/25 transition-colors">
+                  <div className="w-14 h-14 shape-tile bg-fuchsia-500/10 border border-fuchsia-400/15 flex items-center justify-center flex-shrink-0 group-hover:bg-fuchsia-500/15 group-hover:border-fuchsia-400/25 transition-colors">
                     <item.icon size={20} className="text-fuchsia-300" />
                   </div>
                   <div>
@@ -80,7 +80,7 @@ export default function Contact() {
             </div>
 
             {/* Trust image */}
-            <div className="mt-10 rounded-3xl overflow-hidden border border-white/5">
+            <div className="mt-10 shape-card overflow-hidden border border-white/5">
               <img
                 src="https://images.unsplash.com/photo-1616530940355-351fabd9524b?w=480&q=70&auto=format&fit=crop"
                 alt="Customer support"
@@ -93,7 +93,7 @@ export default function Contact() {
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="bg-white/[0.02] rounded-3xl p-8 border border-white/5 backdrop-blur-sm">
+          <form onSubmit={handleSubmit} className="bg-white/[0.02] shape-card p-8 border border-white/5 backdrop-blur-sm">
             <div className="space-y-5">
               <div>
                 <label className="block text-[#C9BFE6] text-sm font-medium mb-2">Full Name</label>
@@ -101,7 +101,7 @@ export default function Contact() {
                   type="text"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full bg-white/[0.03] border border-white/10 rounded-2xl px-5 py-3.5 text-white placeholder-[#7C6FA8] focus:border-fuchsia-400/40 focus:outline-none focus:shadow-[0_0_0_3px_rgba(192,38,211,0.1)] transition-all"
+                  className="w-full bg-white/[0.03] border border-white/10 shape-media px-5 py-3.5 text-white placeholder-[#7C6FA8] focus:border-fuchsia-400/40 focus:outline-none focus:shadow-[0_0_0_3px_rgba(192,38,211,0.1)] transition-all"
                   placeholder="Your name"
                   required
                 />
@@ -112,7 +112,7 @@ export default function Contact() {
                   type="email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="w-full bg-white/[0.03] border border-white/10 rounded-2xl px-5 py-3.5 text-white placeholder-[#7C6FA8] focus:border-fuchsia-400/40 focus:outline-none focus:shadow-[0_0_0_3px_rgba(192,38,211,0.1)] transition-all"
+                  className="w-full bg-white/[0.03] border border-white/10 shape-media px-5 py-3.5 text-white placeholder-[#7C6FA8] focus:border-fuchsia-400/40 focus:outline-none focus:shadow-[0_0_0_3px_rgba(192,38,211,0.1)] transition-all"
                   placeholder="your@email.com"
                   required
                 />
@@ -123,14 +123,14 @@ export default function Contact() {
                   rows={5}
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  className="w-full bg-white/[0.03] border border-white/10 rounded-2xl px-5 py-3.5 text-white placeholder-[#7C6FA8] focus:border-fuchsia-400/40 focus:outline-none focus:shadow-[0_0_0_3px_rgba(192,38,211,0.1)] transition-all resize-none"
+                  className="w-full bg-white/[0.03] border border-white/10 shape-media px-5 py-3.5 text-white placeholder-[#7C6FA8] focus:border-fuchsia-400/40 focus:outline-none focus:shadow-[0_0_0_3px_rgba(192,38,211,0.1)] transition-all resize-none"
                   placeholder="Tell us what you need..."
                   required
                 />
               </div>
               <button
                 type="submit"
-                className="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-2.5 shadow-[0_4px_20px_rgba(37,211,102,0.25)] hover:shadow-[0_6px_28px_rgba(37,211,102,0.35)] transition-all duration-300"
+                className="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold py-4 shape-btn flex items-center justify-center gap-2.5 drop-shadow-[0_4px_16px_rgba(37,211,102,0.25)] hover:drop-shadow-[0_6px_22px_rgba(37,211,102,0.35)] transition-all duration-300"
               >
                 <MessageCircle size={18} className="shrink-0" />
                 Subscribe on WhatsApp

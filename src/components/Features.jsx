@@ -19,7 +19,7 @@ export default function Features() {
 
       <div className="relative w-full max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12">
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-fuchsia-500/10 border border-fuchsia-400/25 mb-6">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 shape-chip bg-fuchsia-500/10 border border-fuchsia-400/25 mb-6">
             <span className="text-fuchsia-300 text-xs font-bold uppercase tracking-widest">Firestick • Sky Glass • 4K • 8K</span>
           </div>
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-5">
@@ -34,11 +34,11 @@ export default function Features() {
           {features.map((f, i) => (
             <div
               key={i}
-              className="group relative bg-gradient-to-b from-white/[0.03] to-transparent rounded-3xl p-7 border border-white/[0.04] hover:border-fuchsia-400/25 transition-all duration-500 hover:-translate-y-2"
+              className="group relative bg-gradient-to-b from-white/[0.03] to-transparent shape-card p-7 border border-white/[0.04] hover:border-fuchsia-400/25 transition-all duration-500 hover:-translate-y-2"
             >
-              <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-fuchsia-500/[0.06] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute inset-0 shape-card bg-gradient-to-br from-fuchsia-500/[0.06] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               <div className="relative">
-                <div className="w-14 h-14 rounded-3xl bg-gradient-to-br from-fuchsia-500/15 to-violet-900/10 flex items-center justify-center mb-5 group-hover:from-fuchsia-500/25 group-hover:to-violet-800/15 transition-colors border border-fuchsia-400/10 group-hover:border-fuchsia-400/20">
+                <div className="w-14 h-14 shape-tile bg-gradient-to-br from-fuchsia-500/15 to-violet-900/10 flex items-center justify-center mb-5 group-hover:from-fuchsia-500/25 group-hover:to-violet-800/15 transition-colors border border-fuchsia-400/10 group-hover:border-fuchsia-400/20">
                   <f.icon size={24} className="text-fuchsia-300" />
                 </div>
                 <h3 className="text-white font-bold text-lg mb-2">{f.title}</h3>

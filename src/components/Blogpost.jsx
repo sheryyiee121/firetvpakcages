@@ -50,7 +50,7 @@ export default function BlogPost() {
                     <ArrowLeft size={14} /> All IPTV guides
                 </Link>
 
-                <div className="relative aspect-[21/9] sm:aspect-[3/1] overflow-hidden rounded-3xl mb-8">
+                <div className="relative aspect-[21/9] sm:aspect-[3/1] overflow-hidden shape-card mb-8">
                     <img
                         src={heroImg}
                         alt={post.title}
@@ -61,7 +61,7 @@ export default function BlogPost() {
                         decoding="async"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#120A24] via-black/40 to-transparent" />
-                    <span className="absolute top-5 left-5 bg-fuchsia-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
+                    <span className="absolute top-5 left-5 bg-fuchsia-600 text-white text-xs font-bold px-3 py-1.5 shape-chip">
                         {post.tag}
                     </span>
                 </div>
@@ -86,14 +86,14 @@ export default function BlogPost() {
                     ))}
                 </div>
 
-                <div className="mt-10 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-fuchsia-500/10 to-pink-500/5 border border-fuchsia-400/25">
+                <div className="mt-10 p-5 sm:p-6 shape-card bg-gradient-to-r from-fuchsia-500/10 to-pink-500/5 border border-fuchsia-400/25">
                     <p className="text-white font-bold mb-1">Ready to start streaming?</p>
                     <p className="text-[#C9BFE6] text-sm mb-4">
                         IPTV packages from £49 Standard, £69 Premium, £89 Ultimate — Fire Stick, Sky Glass & Smart TV compatible.
                     </p>
                     <Link
                         to="/#pricing"
-                        className="inline-flex items-center gap-2 bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500 text-white font-bold text-sm px-6 py-3 rounded-2xl ring-1 ring-fuchsia-400/40 hover:shadow-[0_8px_30px_rgba(217,70,239,0.4)] transition-all"
+                        className="inline-flex items-center gap-2 bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500 text-white font-bold text-sm px-6 py-3 shape-btn hover:drop-shadow-[0_8px_24px_rgba(217,70,239,0.4)] transition-all"
                     >
                         View IPTV Packages <ArrowRight size={14} />
                     </Link>

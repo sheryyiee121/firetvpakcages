@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion as Motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Flame, Phone, Mail } from 'lucide-react';
+import { Flame, Phone, Mail } from 'lucide-react';
 
 const navLinks = [
   { label: "HOME", href: "/" },
@@ -53,14 +53,14 @@ export default function Navbar() {
         <div className="flex justify-center w-full max-w-[1440px] mx-auto">
           <div
             className={`w-full flex items-center justify-between transition-all duration-500 overflow-hidden ${scrolled
-                ? 'bg-[#0E0719]/85 backdrop-blur-none md:backdrop-blur-xl border border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.5)] rounded-full px-6 py-3 max-w-5xl'
+                ? 'bg-[#0E0719]/85 backdrop-blur-none md:backdrop-blur-xl border border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.5)] shape-card px-6 py-3 max-w-5xl'
                 : 'bg-transparent px-6 sm:px-8 lg:px-12 py-5'
               }`}
           >
             <a href="/" className="flex items-center gap-3 group relative z-50">
               <Motion.div
                 whileHover={{ scale: 1.05 }}
-                className="w-10 h-10 rounded-2xl bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center shadow-[0_0_20px_rgba(192,38,211,0.3)] group-hover:shadow-[0_0_30px_rgba(192,38,211,0.6)] transition-all"
+                className="w-10 h-10 shape-tile bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center shadow-[0_0_20px_rgba(192,38,211,0.3)] group-hover:shadow-[0_0_30px_rgba(192,38,211,0.6)] transition-all"
               >
                 <Flame size={20} className="text-white" />
               </Motion.div>
@@ -86,28 +86,20 @@ export default function Navbar() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 href="/pricing"
-                className="bg-gradient-to-r from-violet-600 to-pink-500 text-white font-bold text-xs uppercase tracking-wider px-6 py-2.5 rounded-full shadow-[0_0_20px_rgba(217,70,239,0.3)] hover:shadow-[0_0_30px_rgba(217,70,239,0.5)] transition-all"
+                className="bg-gradient-to-r from-violet-600 to-pink-500 text-white font-bold text-xs uppercase tracking-wider px-6 py-2.5 shape-btn-sm drop-shadow-[0_0_16px_rgba(217,70,239,0.35)] hover:drop-shadow-[0_0_24px_rgba(217,70,239,0.55)] transition-all"
               >
                 Get Started
               </Motion.a>
             </div>
 
             <button
-              className="md:hidden relative z-50 p-2 text-white"
+              className="md:hidden relative z-50 w-10 h-10 shape-btn-sm bg-gradient-to-br from-violet-600 to-fuchsia-600 flex flex-col items-center justify-center gap-[5px] drop-shadow-[0_0_14px_rgba(192,38,211,0.4)]"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             >
-              <AnimatePresence mode="wait">
-                {mobileMenuOpen ? (
-                  <Motion.div key="close" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }}>
-                    <X size={24} />
-                  </Motion.div>
-                ) : (
-                  <Motion.div key="menu" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }}>
-                    <Menu size={24} />
-                  </Motion.div>
-                )}
-              </AnimatePresence>
+              <span className={`block h-[2px] w-5 bg-white transition-all duration-300 ${mobileMenuOpen ? 'translate-y-[7px] rotate-45' : ''}`} />
+              <span className={`block h-[2px] w-5 bg-white transition-all duration-300 ${mobileMenuOpen ? 'opacity-0' : ''}`} />
+              <span className={`block h-[2px] w-5 bg-white transition-all duration-300 ${mobileMenuOpen ? '-translate-y-[7px] -rotate-45' : ''}`} />
             </button>
           </div>
         </div>
@@ -139,7 +131,7 @@ export default function Navbar() {
                 whileTap={{ scale: 0.95 }}
                 href="/pricing"
                 onClick={() => setMobileMenuOpen(false)}
-                className="mt-6 w-full text-center bg-gradient-to-r from-violet-600 to-pink-500 text-white font-black text-lg uppercase tracking-widest px-8 py-4 rounded-3xl shadow-[0_0_30px_rgba(217,70,239,0.3)]"
+                className="mt-6 w-full text-center bg-gradient-to-r from-violet-600 to-pink-500 text-white font-black text-lg uppercase tracking-widest px-8 py-4 shape-btn drop-shadow-[0_0_24px_rgba(217,70,239,0.35)]"
               >
                 Get Started
               </Motion.a>

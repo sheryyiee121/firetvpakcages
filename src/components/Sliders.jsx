@@ -85,7 +85,7 @@ export default function Sliders() {
           flex-shrink: 0;
           width: 160px;
           height: 110px;
-          border-radius: 12px;
+          border-radius: 14px 4px 14px 4px;
           overflow: hidden;
           position: relative;
           background: #1C1038;
@@ -150,7 +150,7 @@ export default function Sliders() {
           flex-shrink: 0;
           width: 170px;
           height: 250px;
-          border-radius: 14px;
+          border-radius: 16px 5px 16px 5px;
           overflow: hidden;
           position: relative;
           background: #1C1038;
