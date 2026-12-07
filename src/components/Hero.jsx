@@ -19,7 +19,7 @@ const wallPosters = [
 
 export default function Hero() {
   return (
-    <section id="home" className="relative min-h-screen flex items-center overflow-hidden bg-[#0E0719]">
+    <section id="home" className="relative min-h-screen flex items-center overflow-hidden bg-[#0A2540]">
       {/* Odyssey / space base */}
       <div className="absolute inset-0">
         <img
@@ -48,7 +48,7 @@ export default function Hero() {
 
       {/* Giant TV + apps frame */}
       <div className="absolute right-[-4%] xl:right-[4%] top-1/2 -translate-y-1/2 hidden lg:block w-[min(52vw,720px)] pointer-events-none z-[2]">
-        <div className="relative shape-card bg-[#1C1038] p-2.5 shadow-[0_40px_120px_rgba(0,0,0,0.85)] ring-1 ring-white/15">
+        <div className="relative shape-card bg-[#0B2A4A] p-2.5 shadow-[0_40px_120px_rgba(0,0,0,0.85)] ring-1 ring-white/15">
           <div className="relative overflow-hidden shape-media aspect-video">
             <img
               src={heroTv}
@@ -72,7 +72,7 @@ export default function Hero() {
                 ))}
               </div>
               <div className="h-1 rounded-full bg-white/20">
-                <div className="h-1 w-[62%] rounded-full bg-fuchsia-400" />
+                <div className="h-1 w-[62%] rounded-full bg-sky-400" />
               </div>
             </div>
           </div>
@@ -82,44 +82,44 @@ export default function Hero() {
 
       {/* Heavy readability wash — left for copy, right stays visual */}
       <div className="absolute inset-0 bg-gradient-to-r from-black from-[18%] via-black/80 via-[42%] to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#120A24] via-transparent to-black/40" />
-      <div className="absolute top-1/4 right-1/3 w-[500px] h-[500px] bg-fuchsia-600/15 rounded-full blur-[200px]" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-violet-900/25 rounded-full blur-[150px]" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0A2540] via-transparent to-black/40" />
+      <div className="absolute top-1/4 right-1/3 w-[500px] h-[500px] bg-blue-500/20 rounded-full blur-[200px]" />
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-800/30 rounded-full blur-[150px]" />
 
       <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12 pt-32 pb-20">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-4 py-2 shape-chip border border-fuchsia-400/25 bg-fuchsia-500/5 mb-8">
-            <span className="w-2 h-2 rounded-full bg-fuchsia-600 animate-pulse" />
-            <span className="text-fuchsia-300 text-sm font-semibold">Now Streaming in 4K & 8K Ultra HD</span>
+          <div className="inline-flex items-center gap-2 px-4 py-2 shape-chip border border-blue-400/30 bg-blue-500/10 mb-8">
+            <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
+            <span className="text-blue-300 text-sm font-semibold">Now Streaming in 4K & 8K Ultra HD</span>
           </div>
 
           <h1 className="text-5xl sm:text-6xl lg:text-[5.5rem] font-black text-white leading-[1.02] mb-6">
             Stream Your{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-400 to-blue-300">
               Favorites
             </span>
             ,<br />Your Way.
           </h1>
 
-          <p className="text-[#C9BFE6] text-lg sm:text-xl max-w-xl mb-10 leading-relaxed">
-            Premium IPTV for <strong className="text-[#E3DCF5] font-semibold">Amazon Firestick</strong>,{' '}
-            <strong className="text-[#E3DCF5] font-semibold">Sky Glass</strong>,{' '}
-            <strong className="text-[#E3DCF5] font-semibold">Fire TV Stick 4K</strong> & all Smart TVs — 28,000+ live channels, sports, movies in stunning <strong className="text-fuchsia-300 font-semibold">4K & 8K</strong> across the UK.
+          <p className="text-[#CBD5E1] text-lg sm:text-xl max-w-xl mb-10 leading-relaxed">
+            Premium IPTV for <strong className="text-white font-semibold">Amazon Firestick</strong>,{' '}
+            <strong className="text-white font-semibold">Sky Glass</strong>,{' '}
+            <strong className="text-white font-semibold">Fire TV Stick 4K</strong> & all Smart TVs — 28,000+ live channels, sports, movies in stunning <strong className="text-blue-300 font-semibold">4K & 8K</strong> across the UK.
           </p>
 
           <div className="flex flex-wrap gap-4 mb-14">
             <a
               href="#pricing"
-              className="group inline-flex items-center gap-2.5 bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500 text-white font-bold px-8 py-4 shape-btn text-base hover:from-fuchsia-400 hover:via-pink-300 hover:to-pink-300 hover:drop-shadow-[0_8px_30px_rgba(217,70,239,0.45)] transition-all duration-300"
+              className="group inline-flex items-center gap-2.5 bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 text-white font-bold px-8 py-4 shape-btn text-base hover:from-blue-500 hover:via-sky-400 hover:to-sky-400 hover:drop-shadow-[0_8px_30px_rgba(59,130,246,0.45)] transition-all duration-300"
             >
               View Packages
               <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform" />
             </a>
             <a
               href="#contact"
-              className="group inline-flex items-center gap-2.5 bg-white/5 border border-white/10 text-white font-bold px-8 py-4 shape-btn text-base hover:bg-fuchsia-500/10 hover:border-fuchsia-400/40 transition-all duration-300 backdrop-blur-sm"
+              className="group inline-flex items-center gap-2.5 bg-white/5 border border-white/10 text-white font-bold px-8 py-4 shape-btn text-base hover:bg-blue-500/10 hover:border-blue-400/40 transition-all duration-300 backdrop-blur-sm"
             >
-              <div className="w-8 h-8 shape-tile bg-gradient-to-br from-violet-600 to-pink-500 flex items-center justify-center">
+              <div className="w-8 h-8 shape-tile bg-gradient-to-br from-blue-600 to-sky-500 flex items-center justify-center">
                 <Play size={14} className="text-white ml-0.5 fill-white" />
               </div>
               Contact Us
@@ -135,8 +135,8 @@ export default function Hero() {
               { value: '99.9%', label: 'Uptime', highlight: false },
             ].map((s, i) => (
               <div key={i} className="text-center">
-                <div className={`text-3xl sm:text-4xl font-black ${s.highlight ? 'text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-pink-500' : 'text-white'}`}>{s.value}</div>
-                <div className="text-xs text-[#A79BC9] mt-1 font-medium uppercase tracking-wider">{s.label}</div>
+                <div className={`text-3xl sm:text-4xl font-black ${s.highlight ? 'text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-sky-400' : 'text-white'}`}>{s.value}</div>
+                <div className="text-xs text-[#94A3B8] mt-1 font-medium uppercase tracking-wider">{s.label}</div>
               </div>
             ))}
           </div>

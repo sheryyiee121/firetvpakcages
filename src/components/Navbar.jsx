@@ -36,13 +36,13 @@ export default function Navbar() {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="w-full bg-[#0E0719]/50 backdrop-blur-md border-b border-white/5"
+              className="w-full bg-white/80 backdrop-blur-md border-b border-slate-200/70"
             >
-              <div className="max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12 py-2 flex justify-end gap-6 text-xs text-[#C9BFE6]">
-                <a href="tel:+15187340930" className="flex items-center gap-1.5 hover:text-fuchsia-300 transition-colors">
+              <div className="max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12 py-2 flex justify-end gap-6 text-xs text-slate-500">
+                <a href="tel:+15187340930" className="flex items-center gap-1.5 hover:text-blue-600 transition-colors">
                   <Phone size={11} /> +1 (518) 734-0930
                 </a>
-                <a href="mailto:lumonstudios2026@gmail.com" className="flex items-center gap-1.5 hover:text-fuchsia-300 transition-colors">
+                <a href="mailto:lumonstudios2026@gmail.com" className="flex items-center gap-1.5 hover:text-blue-600 transition-colors">
                   <Mail size={11} /> lumonstudios2026@gmail.com
                 </a>
               </div>
@@ -53,20 +53,20 @@ export default function Navbar() {
         <div className="flex justify-center w-full max-w-[1440px] mx-auto">
           <div
             className={`w-full flex items-center justify-between transition-all duration-500 overflow-hidden ${scrolled
-                ? 'bg-[#0E0719]/85 backdrop-blur-none md:backdrop-blur-xl border border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.5)] shape-card px-6 py-3 max-w-5xl'
+                ? 'bg-white/90 backdrop-blur-none md:backdrop-blur-xl border border-slate-200 shadow-[0_8px_30px_rgba(10,37,64,0.08)] shape-card px-6 py-3 max-w-5xl'
                 : 'bg-transparent px-6 sm:px-8 lg:px-12 py-5'
               }`}
           >
             <a href="/" className="flex items-center gap-3 group relative z-50">
               <Motion.div
                 whileHover={{ scale: 1.05 }}
-                className="w-10 h-10 shape-tile bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center shadow-[0_0_20px_rgba(192,38,211,0.3)] group-hover:shadow-[0_0_30px_rgba(192,38,211,0.6)] transition-all"
+                className="w-10 h-10 shape-tile bg-gradient-to-br from-blue-600 to-sky-500 flex items-center justify-center shadow-[0_0_20px_rgba(37,99,235,0.3)] group-hover:shadow-[0_0_30px_rgba(37,99,235,0.6)] transition-all"
               >
                 <Flame size={20} className="text-white" />
               </Motion.div>
               <div className="leading-tight">
-                <span className="block text-white font-black text-sm tracking-tight">FIRESTICK</span>
-                <span className="block text-fuchsia-300 text-[8px] font-bold tracking-[0.2em] uppercase">Sky Glass • 4K • 8K</span>
+                <span className={`block ${scrolled ? 'text-[#0A2540]' : 'text-white'} font-black text-sm tracking-tight`}>FIRESTICK</span>
+                <span className={`block ${scrolled ? 'text-blue-600' : 'text-blue-300'} text-[8px] font-bold tracking-[0.2em] uppercase`}>Sky Glass • 4K • 8K</span>
               </div>
             </a>
 
@@ -75,10 +75,10 @@ export default function Navbar() {
                 <a
                   key={link.label}
                   href={link.href}
-                  className="text-xs text-[#E3DCF5] hover:text-white font-bold tracking-wider relative group uppercase"
+                  className={`text-xs ${scrolled ? 'text-slate-600 hover:text-[#0A2540]' : 'text-blue-100 hover:text-white'} font-bold tracking-wider relative group uppercase`}
                 >
                   {link.label}
-                  <span className="absolute -bottom-1.5 left-0 w-0 h-0.5 bg-fuchsia-600 group-hover:w-full transition-all duration-300"></span>
+                  <span className="absolute -bottom-1.5 left-0 w-0 h-0.5 bg-blue-600 group-hover:w-full transition-all duration-300"></span>
                 </a>
               ))}
 
@@ -86,14 +86,14 @@ export default function Navbar() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 href="/pricing"
-                className="bg-gradient-to-r from-violet-600 to-pink-500 text-white font-bold text-xs uppercase tracking-wider px-6 py-2.5 shape-btn-sm drop-shadow-[0_0_16px_rgba(217,70,239,0.35)] hover:drop-shadow-[0_0_24px_rgba(217,70,239,0.55)] transition-all"
+                className="bg-gradient-to-r from-blue-600 to-blue-500 text-white font-bold text-xs uppercase tracking-wider px-6 py-2.5 shape-btn-sm drop-shadow-[0_0_16px_rgba(59,130,246,0.35)] hover:drop-shadow-[0_0_24px_rgba(59,130,246,0.55)] transition-all"
               >
                 Get Started
               </Motion.a>
             </div>
 
             <button
-              className="md:hidden relative z-50 w-10 h-10 shape-btn-sm bg-gradient-to-br from-violet-600 to-fuchsia-600 flex flex-col items-center justify-center gap-[5px] drop-shadow-[0_0_14px_rgba(192,38,211,0.4)]"
+              className="md:hidden relative z-50 w-10 h-10 shape-btn-sm bg-gradient-to-br from-blue-600 to-sky-500 flex flex-col items-center justify-center gap-[5px] drop-shadow-[0_0_14px_rgba(37,99,235,0.4)]"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             >
@@ -112,7 +112,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="fixed inset-0 z-40 bg-[#0E0719]/95 backdrop-blur-none md:backdrop-blur-2xl flex flex-col justify-center items-center md:hidden"
+            className="fixed inset-0 z-40 bg-white/95 backdrop-blur-none md:backdrop-blur-2xl flex flex-col justify-center items-center md:hidden"
           >
             <div className="flex flex-col items-center gap-8 w-full px-8">
               {navLinks.map((link) => (
@@ -121,7 +121,7 @@ export default function Navbar() {
                   whileHover={{ scale: 1.1 }}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-2xl font-black text-[#E3DCF5] hover:text-white uppercase tracking-widest"
+                  className="text-2xl font-black text-slate-600 hover:text-[#0A2540] uppercase tracking-widest"
                 >
                   {link.label}
                 </Motion.a>
@@ -131,7 +131,7 @@ export default function Navbar() {
                 whileTap={{ scale: 0.95 }}
                 href="/pricing"
                 onClick={() => setMobileMenuOpen(false)}
-                className="mt-6 w-full text-center bg-gradient-to-r from-violet-600 to-pink-500 text-white font-black text-lg uppercase tracking-widest px-8 py-4 shape-btn drop-shadow-[0_0_24px_rgba(217,70,239,0.35)]"
+                className="mt-6 w-full text-center bg-gradient-to-r from-blue-600 to-blue-500 text-white font-black text-lg uppercase tracking-widest px-8 py-4 shape-btn drop-shadow-[0_0_24px_rgba(59,130,246,0.35)]"
               >
                 Get Started
               </Motion.a>

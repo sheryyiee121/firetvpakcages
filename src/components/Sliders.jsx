@@ -40,7 +40,7 @@ export default function Sliders() {
             <style>{`
         .sliders-section {
           width: 100%;
-          background: #0E0719;
+          background: #FFFFFF;
           padding: 60px 0 50px;
           overflow: hidden;
         }
@@ -85,19 +85,19 @@ export default function Sliders() {
           flex-shrink: 0;
           width: 160px;
           height: 110px;
-          border-radius: 14px 4px 14px 4px;
+          border-radius: 16px;
           overflow: hidden;
           position: relative;
-          background: #1C1038;
-          border: 1px solid #2E1B52;
+          background: #0A2540;
+          border: 1px solid #DBEAFE;
           transition: transform 0.3s, box-shadow 0.3s;
           cursor: pointer;
         }
 
         .sport-card:hover {
           transform: scale(1.06);
-          box-shadow: 0 0 20px rgba(192,38,211,0.35);
-          border-color: #C026D3;
+          box-shadow: 0 0 20px rgba(37,99,235,0.35);
+          border-color: #2563EB;
         }
 
         .sport-card img {
@@ -115,7 +115,7 @@ export default function Sliders() {
           font-size: 10px;
           font-weight: 800;
           letter-spacing: 0.8px;
-          color: #fff;
+          color: #0A2540;
           background: linear-gradient(transparent, rgba(0,0,0,0.85));
           text-align: center;
         }
@@ -126,12 +126,12 @@ export default function Sliders() {
           font-family: Arial, sans-serif;
           font-size: clamp(22px, 3vw, 32px);
           font-weight: 900;
-          color: #fff;
+          color: #0A2540;
           letter-spacing: 0.5px;
         }
 
         .vod-heading span {
-          color: #C026D3;
+          color: #2563EB;
         }
 
         .seo-hidden {
@@ -150,19 +150,19 @@ export default function Sliders() {
           flex-shrink: 0;
           width: 170px;
           height: 250px;
-          border-radius: 16px 5px 16px 5px;
+          border-radius: 20px;
           overflow: hidden;
           position: relative;
-          background: #1C1038;
-          border: 1px solid #2A1850;
+          background: #0A2540;
+          border: 1px solid #DBEAFE;
           transition: transform 0.35s, box-shadow 0.35s;
           cursor: pointer;
         }
 
         .movie-card:hover {
           transform: scale(1.07);
-          box-shadow: 0 8px 30px rgba(192,38,211,0.3);
-          border-color: #C026D3;
+          box-shadow: 0 8px 30px rgba(37,99,235,0.3);
+          border-color: #2563EB;
         }
 
         .movie-card img {
@@ -198,14 +198,14 @@ export default function Sliders() {
           font-family: 'Arial Black', Arial, sans-serif;
           font-size: clamp(26px, 3.5vw, 38px);
           font-weight: 900;
-          color: #fff;
+          color: #0A2540;
           line-height: 1.2;
         }
 
         .stat-sub {
           font-family: Arial, sans-serif;
           font-size: 13px;
-          color: #C026D3;
+          color: #2563EB;
           letter-spacing: 1px;
           margin-top: 4px;
         }
@@ -237,7 +237,7 @@ export default function Sliders() {
                 </div>
                 <h2 className="vod-heading">
                     +150,000 <span>latest VOD</span> titles available <br />
-                    <span style={{ fontSize: '15px', color: '#888', fontWeight: 'normal', display: 'block', marginTop: '10px' }}>
+                    <span style={{ fontSize: '15px', color: '#64748B', fontWeight: 'normal', display: 'block', marginTop: '10px' }}>
                         Get the Best UK IPTV Subscription with our Premium Packages
                     </span>
                 </h2>

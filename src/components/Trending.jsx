@@ -41,28 +41,28 @@ const platforms = [
 
 export default function Trending() {
   return (
-    <section className="relative bg-[#120A24] overflow-hidden">
+    <section className="relative bg-white overflow-hidden">
       {/* ── FEATURED HERO BANNER ── */}
       <div className="relative h-[85vh] min-h-[600px]">
         <div className="absolute inset-0">
           <img src={featured.img} alt="" className="w-full h-full object-cover" loading="lazy" decoding="async" />
           <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#120A24] via-transparent to-black/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0A2540] via-transparent to-black/40" />
         </div>
 
         <div className="relative z-10 h-full flex items-end pb-20">
           <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12">
             <div className="max-w-2xl">
               <div className="flex items-center gap-3 mb-4">
-                <span className="bg-fuchsia-600 text-white text-[10px] font-black px-2.5 py-1 shape-chip tracking-wider">TRENDING #1</span>
+                <span className="bg-blue-600 text-white text-[10px] font-black px-2.5 py-1 shape-chip tracking-wider">TRENDING #1</span>
                 <span className="text-white/50 text-sm">{featured.genre}</span>
                 <span className="text-white/50 text-sm">•</span>
                 <span className="text-white/50 text-sm">{featured.year}</span>
               </div>
 
               <h2 className="text-5xl sm:text-6xl lg:text-7xl font-black text-white mb-4 leading-[1.02]">{featured.title}</h2>
-              <p className="text-fuchsia-300 font-semibold text-lg mb-3">{featured.subtitle}</p>
-              <p className="text-[#E3DCF5] text-base leading-relaxed mb-8 max-w-lg">{featured.desc}</p>
+              <p className="text-blue-300 font-semibold text-lg mb-3">{featured.subtitle}</p>
+              <p className="text-[#DBEAFE] text-base leading-relaxed mb-8 max-w-lg">{featured.desc}</p>
 
               <div className="flex items-center gap-4 mb-8">
                 <div className="flex items-center gap-1.5">
@@ -70,14 +70,14 @@ export default function Trending() {
                   <span className="text-white font-black text-lg">{featured.rating}</span>
                 </div>
                 <span className="text-white/20">|</span>
-                <div className="flex items-center gap-1.5 text-[#C9BFE6] text-sm">
+                <div className="flex items-center gap-1.5 text-[#CBD5E1] text-sm">
                   <Clock size={14} />
                   <span>2h 15m</span>
                 </div>
               </div>
 
               <div className="flex flex-wrap gap-3">
-                <a href="#pricing" className="inline-flex items-center gap-2.5 bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500 text-white font-bold px-8 py-4 shape-btn transition-all hover:drop-shadow-[0_8px_30px_rgba(217,70,239,0.45)]">
+                <a href="#pricing" className="inline-flex items-center gap-2.5 bg-gradient-to-r from-blue-600 via-blue-500 to-blue-500 text-white font-bold px-8 py-4 shape-btn transition-all hover:drop-shadow-[0_8px_30px_rgba(59,130,246,0.45)]">
                   <Play size={18} className="fill-white" />
                   Watch Now
                 </a>
@@ -96,10 +96,10 @@ export default function Trending() {
         <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12">
           <div className="flex items-center justify-between mb-8">
             <div className="flex items-center gap-3">
-              <div className="w-1.5 h-8 bg-fuchsia-600 rounded-full" />
-              <h3 className="text-white font-black text-2xl">Trending Now</h3>
+              <div className="w-1.5 h-8 bg-blue-600 rounded-full" />
+              <h3 className="text-[#0A2540] font-black text-2xl">Trending Now</h3>
             </div>
-            <a href="#pricing" className="flex items-center gap-1 text-fuchsia-300 text-sm font-semibold hover:text-fuchsia-200 transition-colors">
+            <a href="#pricing" className="flex items-center gap-1 text-blue-600 text-sm font-semibold hover:text-blue-700 transition-colors">
               View All <ChevronRight size={16} />
             </a>
           </div>
@@ -120,7 +120,7 @@ export default function Trending() {
 
                   {/* Play on hover */}
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
-                    <div className="w-14 h-14 shape-tile bg-fuchsia-600 flex items-center justify-center shadow-[0_0_30px_rgba(192,38,211,0.6)] scale-75 group-hover:scale-100 transition-transform duration-300">
+                    <div className="w-14 h-14 shape-tile bg-blue-600 flex items-center justify-center shadow-[0_0_30px_rgba(37,99,235,0.6)] scale-75 group-hover:scale-100 transition-transform duration-300">
                       <Play size={22} className="text-white ml-1 fill-white" />
                     </div>
                   </div>
@@ -133,8 +133,8 @@ export default function Trending() {
                     </div>
                   </div>
                 </div>
-                <h4 className="text-white font-bold text-sm group-hover:text-fuchsia-300 transition-colors">{movie.title}</h4>
-                <p className="text-[#C9BFE6] text-xs mt-0.5">{movie.genre}</p>
+                <h4 className="text-[#0A2540] font-bold text-sm group-hover:text-blue-600 transition-colors">{movie.title}</h4>
+                <p className="text-slate-500 text-xs mt-0.5">{movie.genre}</p>
               </div>
             ))}
           </div>
@@ -146,8 +146,8 @@ export default function Trending() {
         <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12">
           <div className="flex items-center justify-between mb-8">
             <div className="flex items-center gap-3">
-              <div className="w-1.5 h-8 bg-fuchsia-600 rounded-full" />
-              <h3 className="text-white font-black text-2xl">Continue Watching</h3>
+              <div className="w-1.5 h-8 bg-blue-600 rounded-full" />
+              <h3 className="text-[#0A2540] font-black text-2xl">Continue Watching</h3>
             </div>
           </div>
 
@@ -159,7 +159,7 @@ export default function Trending() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
 
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                    <div className="w-12 h-12 shape-tile bg-fuchsia-600/90 flex items-center justify-center">
+                    <div className="w-12 h-12 shape-tile bg-blue-600/90 flex items-center justify-center">
                       <Play size={18} className="text-white ml-0.5 fill-white" />
                     </div>
                   </div>
@@ -167,14 +167,14 @@ export default function Trending() {
                   <div className="absolute bottom-0 left-0 right-0">
                     {/* Progress bar */}
                     <div className="w-full bg-white/20 h-1">
-                      <div className="bg-fuchsia-600 h-1" style={{ width: `${show.progress}%` }} />
+                      <div className="bg-blue-600 h-1" style={{ width: `${show.progress}%` }} />
                     </div>
                   </div>
 
                   <span className="absolute top-3 right-3 bg-black/60 backdrop-blur text-white text-[10px] font-bold px-2 py-1 shape-chip">{show.ep}</span>
                 </div>
-                <h4 className="text-white font-bold text-sm group-hover:text-fuchsia-300 transition-colors">{show.title}</h4>
-                <p className="text-[#C9BFE6] text-xs mt-0.5">{show.progress}% watched</p>
+                <h4 className="text-[#0A2540] font-bold text-sm group-hover:text-blue-600 transition-colors">{show.title}</h4>
+                <p className="text-slate-500 text-xs mt-0.5">{show.progress}% watched</p>
               </div>
             ))}
           </div>
@@ -182,22 +182,22 @@ export default function Trending() {
       </div>
 
       {/* ── PLATFORMS + SUBSCRIPTION CTA ── */}
-      <div className="relative py-16 bg-gradient-to-b from-transparent via-violet-950/30 to-transparent">
+      <div className="relative py-16 bg-gradient-to-b from-transparent via-blue-50 to-transparent">
         <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12">
           <div className="text-center mb-10">
-            <h3 className="text-white font-black text-3xl mb-3">
-              Stream in <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-pink-500">4K & 8K</span> on Any Device
+            <h3 className="text-[#0A2540] font-black text-3xl mb-3">
+              Stream in <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-500">4K & 8K</span> on Any Device
             </h3>
-            <p className="text-[#A79BC9] text-base">28,000+ channels on Firestick, Sky Glass, Fire TV Stick & all Smart TVs</p>
+            <p className="text-slate-500 text-base">28,000+ channels on Firestick, Sky Glass, Fire TV Stick & all Smart TVs</p>
           </div>
 
           <div className="flex flex-wrap justify-center gap-6 mb-12">
             {platforms.map((p, i) => (
               <div key={i} className="flex flex-col items-center gap-3 group cursor-pointer">
-                <div className="w-16 h-16 shape-tile bg-white/[0.03] border border-white/5 flex items-center justify-center group-hover:border-fuchsia-400/25 group-hover:bg-fuchsia-500/5 transition-all duration-300">
-                  <p.icon size={26} className="text-[#A79BC9] group-hover:text-fuchsia-300 transition-colors" />
+                <div className="w-16 h-16 shape-tile bg-white border border-slate-200 shadow-sm flex items-center justify-center group-hover:border-blue-500/25 group-hover:bg-blue-500/5 transition-all duration-300">
+                  <p.icon size={26} className="text-slate-500 group-hover:text-blue-600 transition-colors" />
                 </div>
-                <span className="text-xs text-[#C9BFE6] group-hover:text-[#E3DCF5] transition-colors font-medium">{p.label}</span>
+                <span className="text-xs text-slate-600 group-hover:text-[#0A2540] transition-colors font-medium">{p.label}</span>
               </div>
             ))}
           </div>
@@ -205,7 +205,7 @@ export default function Trending() {
           <div className="text-center">
             <a
               href="#pricing"
-              className="inline-flex items-center gap-2.5 bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500 text-white font-bold px-10 py-4 shape-btn hover:from-fuchsia-400 hover:via-pink-300 hover:to-pink-300 hover:drop-shadow-[0_8px_30px_rgba(217,70,239,0.45)] transition-all duration-300 text-lg"
+              className="inline-flex items-center gap-2.5 bg-gradient-to-r from-blue-600 via-blue-500 to-blue-500 text-white font-bold px-10 py-4 shape-btn hover:from-blue-500 hover:via-sky-300 hover:to-sky-300 hover:drop-shadow-[0_8px_30px_rgba(59,130,246,0.45)] transition-all duration-300 text-lg"
             >
               <ShoppingCart size={20} />
               Get Your Subscription Now

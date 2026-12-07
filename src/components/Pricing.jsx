@@ -54,7 +54,7 @@ const plans = [
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="relative py-28 bg-[#0D0718] overflow-hidden">
+    <section id="pricing" className="relative py-28 bg-white overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0">
         <img
@@ -67,21 +67,21 @@ export default function Pricing() {
           className="w-full h-full object-cover opacity-[0.04]"
         />
       </div>
-      <div className="absolute top-1/4 left-0 w-[400px] h-[400px] bg-violet-900/20 rounded-full blur-[180px]" />
-      <div className="absolute bottom-1/4 right-0 w-[300px] h-[300px] bg-violet-900/20 rounded-full blur-[150px]" />
+      <div className="absolute top-1/4 left-0 w-[400px] h-[400px] bg-blue-900/20 rounded-full blur-[180px]" />
+      <div className="absolute bottom-1/4 right-0 w-[300px] h-[300px] bg-blue-900/20 rounded-full blur-[150px]" />
 
       <div className="relative w-full max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12">
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 shape-chip bg-fuchsia-500/10 border border-fuchsia-400/25 mb-6">
-            <span className="text-fuchsia-300 text-xs font-bold uppercase tracking-widest">Firestick • Sky Glass • 4K • 8K</span>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 shape-chip bg-blue-500/10 border border-blue-500/25 mb-6">
+            <span className="text-blue-600 text-xs font-bold uppercase tracking-widest">Firestick • Sky Glass • 4K • 8K</span>
           </div>
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-5">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#0A2540] mb-5">
             Best Prices for{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-pink-500">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-500">
               4K & 8K Streaming
             </span>
           </h2>
-          <p className="text-[#A79BC9] max-w-2xl mx-auto text-lg">
+          <p className="text-slate-500 max-w-2xl mx-auto text-lg">
             Premium IPTV packages for Amazon Firestick, Sky Glass, Fire TV Stick & all Smart TVs — 28,000+ channels in stunning 4K & 8K quality
           </p>
         </div>
@@ -91,46 +91,46 @@ export default function Pricing() {
             <div
               key={i}
               className={`relative shape-card border transition-all duration-500 hover:-translate-y-3 overflow-hidden ${plan.popular
-                  ? 'bg-gradient-to-b from-violet-700/15 via-violet-900/15 to-transparent border-fuchsia-400/30 shadow-[0_0_60px_rgba(192,38,211,0.1)]'
-                  : 'bg-white/[0.02] border-white/5 hover:border-fuchsia-400/20'
+                  ? 'bg-gradient-to-b from-blue-700/15 via-blue-900/15 to-transparent border-blue-500/30 shadow-[0_0_60px_rgba(37,99,235,0.1)]'
+                  : 'bg-white border-slate-200 shadow-sm hover:border-blue-400/40'
                 }`}
             >
-              {plan.popular && <div className="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-40 bg-fuchsia-600/15 rounded-full blur-[60px]" />}
+              {plan.popular && <div className="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-40 bg-blue-600/15 rounded-full blur-[60px]" />}
 
               {plan.badge && (
-                <div className="absolute -top-px left-0 right-0 h-1 bg-gradient-to-r from-violet-700 via-fuchsia-500 to-pink-500" />
+                <div className="absolute -top-px left-0 right-0 h-1 bg-gradient-to-r from-blue-700 via-blue-500 to-blue-500" />
               )}
 
               <div className="relative p-6">
                 {plan.badge && (
-                  <span className="inline-block bg-gradient-to-r from-violet-600 to-pink-500 text-white text-[9px] font-bold px-2.5 py-1 shape-chip mb-3">{plan.badge}</span>
+                  <span className="inline-block bg-gradient-to-r from-blue-600 to-blue-500 text-white text-[9px] font-bold px-2.5 py-1 shape-chip mb-3">{plan.badge}</span>
                 )}
 
-                <div className={`w-11 h-11 shape-tile mb-4 flex items-center justify-center ${plan.popular ? 'bg-fuchsia-500/15' : 'bg-white/[0.03]'}`}>
-                  <plan.icon size={20} className={plan.popular ? 'text-fuchsia-300' : 'text-[#A79BC9]'} />
+                <div className={`w-11 h-11 shape-tile mb-4 flex items-center justify-center ${plan.popular ? 'bg-blue-500/15' : 'bg-slate-100'}`}>
+                  <plan.icon size={20} className={plan.popular ? 'text-blue-600' : 'text-slate-500'} />
                 </div>
 
-                <h3 className="text-white font-bold text-lg mb-1">{plan.name}</h3>
+                <h3 className="text-[#0A2540] font-bold text-lg mb-1">{plan.name}</h3>
                 <div className="flex items-baseline gap-1 mb-1">
-                  <span className={`text-4xl font-black ${plan.popular ? 'text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-pink-500' : 'text-white'}`}>
+                  <span className={`text-4xl font-black ${plan.popular ? 'text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-500' : 'text-[#0A2540]'}`}>
                     {plan.price}
                   </span>
                 </div>
-                <p className="text-[#A79BC9] text-xs mb-5">{plan.period}</p>
+                <p className="text-slate-500 text-xs mb-5">{plan.period}</p>
 
                 <div className="space-y-2.5 mb-5">
                   {plan.features.map((feature, j) => (
                     <div key={j} className="flex items-center gap-2.5">
-                      <div className={`w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 ${plan.popular ? 'bg-fuchsia-500/15' : 'bg-white/5'}`}>
-                        <Check size={9} className={plan.popular ? 'text-fuchsia-300' : 'text-[#A79BC9]'} />
+                      <div className={`w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 ${plan.popular ? 'bg-blue-500/15' : 'bg-slate-100'}`}>
+                        <Check size={9} className={plan.popular ? 'text-blue-600' : 'text-slate-500'} />
                       </div>
-                      <span className="text-[#E3DCF5] text-xs">{feature}</span>
+                      <span className="text-slate-700 text-xs">{feature}</span>
                     </div>
                   ))}
                 </div>
 
                 {plan.note && (
-                  <p className="text-fuchsia-300/60 text-[10px] mb-4 leading-relaxed">{plan.note}</p>
+                  <p className="text-blue-600/60 text-[10px] mb-4 leading-relaxed">{plan.note}</p>
                 )}
 
                 <a
@@ -144,8 +144,8 @@ export default function Pricing() {
                     })
                   }
                   className={`block text-center font-bold text-sm py-3.5 shape-btn transition-all duration-300 ${plan.popular
-                      ? 'bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500 text-white hover:from-fuchsia-400 hover:via-pink-300 hover:to-pink-300 hover:drop-shadow-[0_8px_24px_rgba(217,70,239,0.4)]'
-                      : 'border border-white/10 text-white hover:bg-fuchsia-500/10 hover:border-fuchsia-400/30 hover:drop-shadow-[0_4px_16px_rgba(217,70,239,0.15)]'
+                      ? 'bg-gradient-to-r from-blue-600 via-blue-500 to-blue-500 text-white hover:from-blue-500 hover:via-sky-300 hover:to-sky-300 hover:drop-shadow-[0_8px_24px_rgba(59,130,246,0.4)]'
+                      : 'border border-slate-300 text-[#0A2540] hover:bg-blue-50 hover:border-blue-400/40 hover:drop-shadow-[0_4px_16px_rgba(59,130,246,0.15)]'
                     }`}
                 >
                   {plan.cta}
@@ -157,8 +157,8 @@ export default function Pricing() {
 
         {/* Device compatibility note */}
         <div className="mt-12 text-center">
-          <p className="text-[#A79BC9] text-sm">
-            Works on: <span className="text-white">Amazon Firestick</span> • <span className="text-white">Fire TV Stick 4K</span> • <span className="text-white">Sky Glass</span> • <span className="text-white">Smart TVs</span> • <span className="text-white">Android</span> • <span className="text-white">iOS</span> • <span className="text-white">Windows</span>
+          <p className="text-slate-500 text-sm">
+            Works on: <span className="text-[#0A2540]">Amazon Firestick</span> • <span className="text-[#0A2540]">Fire TV Stick 4K</span> • <span className="text-[#0A2540]">Sky Glass</span> • <span className="text-[#0A2540]">Smart TVs</span> • <span className="text-[#0A2540]">Android</span> • <span className="text-[#0A2540]">iOS</span> • <span className="text-[#0A2540]">Windows</span>
           </p>
         </div>
       </div>

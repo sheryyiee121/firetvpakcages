@@ -28,7 +28,7 @@ function SectionFallback() {
 
 function PageLayout({ children }) {
   return (
-    <div className="w-full min-h-screen bg-[#120A24] text-white antialiased">
+    <div className="w-full min-h-screen bg-white text-[#0A2540] antialiased">
       <SeoHead />
       <Navbar />
       <Suspense fallback={<SectionFallback />}>
@@ -120,7 +120,7 @@ function App() {
   }
 
   return (
-    <div className="w-full min-h-screen bg-[#120A24] text-white antialiased">
+    <div className="w-full min-h-screen bg-white text-[#0A2540] antialiased">
       <SeoHead />
       <Navbar />
       <Hero />

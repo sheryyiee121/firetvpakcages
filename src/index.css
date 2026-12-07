@@ -21,8 +21,8 @@
 
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: #120A24;
-    color: #fff;
+    background: #FFFFFF;
+    color: #0A2540;
     width: 100%;
   }
 
@@ -51,18 +51,18 @@
 }
 
 @layer components {
-  /* Shape system — round 2: chamfered buttons, diagonal cards */
-  .shape-btn { clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); }
-  .shape-btn-sm { clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
-  .shape-chip { clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px); }
-  .shape-card { border-radius: 26px 8px 26px 8px; }
-  .shape-tile { border-radius: 12px 4px 12px 4px; }
-  .shape-media { border-radius: 18px 6px 18px 6px; }
+  /* Shape system — round 3: professional rounded (pill) buttons and cards */
+  .shape-btn { border-radius: 9999px; }
+  .shape-btn-sm { border-radius: 9999px; }
+  .shape-chip { border-radius: 9999px; }
+  .shape-card { border-radius: 24px; }
+  .shape-tile { border-radius: 16px; }
+  .shape-media { border-radius: 20px; }
 }
 
 ::selection {
-  background: rgba(14, 165, 233, 0.45);
-  color: #fff;
+  background: rgba(37, 99, 235, 0.25);
+  color: #0A2540;
 }
 
 ::-webkit-scrollbar {
@@ -70,14 +70,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #120A24;
+  background: #F1F5F9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #3D2A6B;
+  background: #CBD5E1;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #C026D3;
+  background: #2563EB;
 }
