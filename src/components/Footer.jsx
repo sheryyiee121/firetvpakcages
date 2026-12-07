@@ -3,10 +3,10 @@ import heroBg from '../assets/hero-bg.jpg'
 
 export default function Footer() {
   return (
-    <footer className="relative bg-[#0A2540] border-t border-white/5">
+    <footer className="relative bg-[#0B1220] border-t border-white/5">
       {/* CTA Band */}
       <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0A2540] via-blue-600 to-sky-500" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B1220] via-blue-600 to-sky-500" />
         <img src={heroBg} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover opacity-10" />
         <div className="relative py-14">
           <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-6">

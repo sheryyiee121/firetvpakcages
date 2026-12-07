@@ -88,7 +88,7 @@ export default function Sliders() {
           border-radius: 16px;
           overflow: hidden;
           position: relative;
-          background: #0A2540;
+          background: #0B1220;
           border: 1px solid #DBEAFE;
           transition: transform 0.3s, box-shadow 0.3s;
           cursor: pointer;
@@ -115,7 +115,7 @@ export default function Sliders() {
           font-size: 10px;
           font-weight: 800;
           letter-spacing: 0.8px;
-          color: #0A2540;
+          color: #FFFFFF;
           background: linear-gradient(transparent, rgba(0,0,0,0.85));
           text-align: center;
         }
@@ -123,7 +123,7 @@ export default function Sliders() {
         .vod-heading {
           text-align: center;
           padding: 40px 24px 30px;
-          font-family: Arial, sans-serif;
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
           font-size: clamp(22px, 3vw, 32px);
           font-weight: 900;
           color: #0A2540;
@@ -153,7 +153,7 @@ export default function Sliders() {
           border-radius: 20px;
           overflow: hidden;
           position: relative;
-          background: #0A2540;
+          background: #0B1220;
           border: 1px solid #DBEAFE;
           transition: transform 0.35s, box-shadow 0.35s;
           cursor: pointer;
@@ -169,14 +169,6 @@ export default function Sliders() {
           width: 100%;
           height: 100%;
           object-fit: cover;
-        }
-
-        .movie-card::after {
-          content: '';
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(transparent 50%, rgba(0,0,0,0.7));
-          pointer-events: none;
         }
 
         .stats-bar {
@@ -195,7 +187,7 @@ export default function Sliders() {
         }
 
         .stat-value {
-          font-family: 'Arial Black', Arial, sans-serif;
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
           font-size: clamp(26px, 3.5vw, 38px);
           font-weight: 900;
           color: #0A2540;
@@ -203,7 +195,7 @@ export default function Sliders() {
         }
 
         .stat-sub {
-          font-family: Arial, sans-serif;
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
           font-size: 13px;
           color: #2563EB;
           letter-spacing: 1px;

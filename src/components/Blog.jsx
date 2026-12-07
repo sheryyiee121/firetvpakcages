@@ -10,7 +10,7 @@ function getSlugFromHash() {
 
 function BlogCard({ post }) {
   return (
-    <article className="group bg-white shape-card overflow-hidden border border-slate-200 hover:border-blue-500/20 transition-all duration-500 hover:-translate-y-2">
+    <article className="group card card-hover overflow-hidden">
       <div className="relative overflow-hidden aspect-[16/10]">
         <img
           src={post.img}
@@ -21,7 +21,6 @@ function BlogCard({ post }) {
           width={640}
           height={400}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A2540] via-black/20 to-transparent" />
         <span className="absolute top-4 left-4 bg-blue-600 text-white text-[10px] font-bold px-2.5 py-1 shape-chip">
           {post.tag}
         </span>
@@ -62,15 +61,14 @@ function FullBlogArticle({ post, highlighted }) {
   return (
     <article
       id={`blog-${post.slug}`}
-      className={`blog-article-deferred scroll-mt-28 shape-card border overflow-hidden transition-all duration-500 ${
-        highlighted ? 'border-blue-500/40 shadow-[0_0_40px_rgba(37,99,235,0.12)]' : 'border-slate-200'
-      } bg-white`}
+      className={`blog-article-deferred scroll-mt-28 card overflow-hidden ${
+        highlighted ? 'border-blue-500/40 shadow-[0_0_40px_rgba(37,99,235,0.12)]' : ''
+      }`}
       itemScope
       itemType="https://schema.org/BlogPosting"
     >
       <div className="relative aspect-[21/9] sm:aspect-[3/1] overflow-hidden">
         <img src={post.img} alt={post.title} className="w-full h-full object-cover" itemProp="image" loading="lazy" decoding="async" width={800} height={380} />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A2540] via-black/50 to-transparent" />
         <span className="absolute top-5 left-5 bg-blue-600 text-white text-xs font-bold px-3 py-1.5 shape-chip">{post.tag}</span>
       </div>
 
@@ -144,7 +142,7 @@ export default function Blog() {
 
       <div className="relative w-full max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12">
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 shape-chip bg-blue-500/10 border border-blue-500/25 mb-6">
+          <div className="eyebrow mb-6">
             <span className="text-blue-600 text-xs font-bold uppercase tracking-widest">IPTV UK Blog & Guides</span>
           </div>
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#0A2540] mb-5">

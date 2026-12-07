@@ -11,9 +11,21 @@ const navLinks = [
   { label: "CONTACT US", href: "/contact" }
 ];
 
+// NAVBAR ROOT CAUSE (fixed in round 4):
+// The old navbar tied its colours to scroll position — transparent bar with
+// WHITE text/links when the page was at scroll position 0. That only works
+// on the homepage, where a dark navy hero sits behind the bar. On every
+// other route (/pricing, /setup, /blog, /faq, /contact, /about, /terms,
+// /privacy) the page background is white and there is no hero, so the
+// navbar rendered white text on a white page — invisible links and logo.
+// The fix: the bar is ALWAYS a solid white bar with dark navy text, on
+// every route and at every scroll position. Scroll state now only deepens
+// the shadow. The bar is `sticky` (in flow) instead of `fixed`, so page
+// content is never hidden underneath it and no pt-* hacks are needed.
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const currentPath = (typeof window !== 'undefined' ? window.location.pathname.replace(/\/$/, '') : '') || '/';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -24,10 +36,14 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const isActive = (href) => currentPath === href;
+
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'pt-4 px-4 sm:px-6' : 'pt-0 px-0'
+        className={`sticky top-0 left-0 right-0 z-50 bg-white transition-shadow duration-300 ${scrolled
+            ? 'shadow-[0_8px_30px_rgba(10,37,64,0.10)] border-b border-slate-200'
+            : 'shadow-[0_1px_0_rgba(10,37,64,0.06)]'
           }`}
       >
         <AnimatePresence>
@@ -36,7 +52,7 @@ export default function Navbar() {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="w-full bg-white/80 backdrop-blur-md border-b border-slate-200/70"
+              className="w-full bg-white border-b border-slate-200/70"
             >
               <div className="max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12 py-2 flex justify-end gap-6 text-xs text-slate-500">
                 <a href="tel:+15187340930" className="flex items-center gap-1.5 hover:text-blue-600 transition-colors">
@@ -51,12 +67,7 @@ export default function Navbar() {
         </AnimatePresence>
 
         <div className="flex justify-center w-full max-w-[1440px] mx-auto">
-          <div
-            className={`w-full flex items-center justify-between transition-all duration-500 overflow-hidden ${scrolled
-                ? 'bg-white/90 backdrop-blur-none md:backdrop-blur-xl border border-slate-200 shadow-[0_8px_30px_rgba(10,37,64,0.08)] shape-card px-6 py-3 max-w-5xl'
-                : 'bg-transparent px-6 sm:px-8 lg:px-12 py-5'
-              }`}
-          >
+          <div className="w-full flex items-center justify-between px-6 sm:px-8 lg:px-12 py-4">
             <a href="/" className="flex items-center gap-3 group relative z-50">
               <Motion.div
                 whileHover={{ scale: 1.05 }}
@@ -65,20 +76,21 @@ export default function Navbar() {
                 <Flame size={20} className="text-white" />
               </Motion.div>
               <div className="leading-tight">
-                <span className={`block ${scrolled ? 'text-[#0A2540]' : 'text-white'} font-black text-sm tracking-tight`}>FIRESTICK</span>
-                <span className={`block ${scrolled ? 'text-blue-600' : 'text-blue-300'} text-[8px] font-bold tracking-[0.2em] uppercase`}>Sky Glass • 4K • 8K</span>
+                <span className="block text-[#0A2540] font-black text-sm tracking-tight">FIRESTICK</span>
+                <span className="hidden lg:block text-blue-600 text-[8px] font-bold tracking-[0.2em] uppercase">Sky Glass • 4K • 8K</span>
               </div>
             </a>
 
-            <div className="hidden md:flex items-center gap-8">
+            <div className="hidden md:flex items-center gap-5 xl:gap-8">
               {navLinks.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
-                  className={`text-xs ${scrolled ? 'text-slate-600 hover:text-[#0A2540]' : 'text-blue-100 hover:text-white'} font-bold tracking-wider relative group uppercase`}
+                  aria-current={isActive(link.href) ? 'page' : undefined}
+                  className={`text-xs ${isActive(link.href) ? 'text-blue-600' : 'text-slate-600 hover:text-[#0A2540]'} font-bold tracking-wider relative group uppercase`}
                 >
                   {link.label}
-                  <span className="absolute -bottom-1.5 left-0 w-0 h-0.5 bg-blue-600 group-hover:w-full transition-all duration-300"></span>
+                  <span className={`absolute -bottom-1.5 left-0 h-0.5 bg-blue-600 transition-all duration-300 ${isActive(link.href) ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
                 </a>
               ))}
 
@@ -86,7 +98,7 @@ export default function Navbar() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 href="/pricing"
-                className="bg-gradient-to-r from-blue-600 to-blue-500 text-white font-bold text-xs uppercase tracking-wider px-6 py-2.5 shape-btn-sm drop-shadow-[0_0_16px_rgba(59,130,246,0.35)] hover:drop-shadow-[0_0_24px_rgba(59,130,246,0.55)] transition-all"
+                className="bg-gradient-to-r from-blue-600 to-blue-500 text-white font-bold text-xs uppercase tracking-wider px-4 lg:px-6 py-2.5 shape-btn-sm whitespace-nowrap drop-shadow-[0_0_16px_rgba(59,130,246,0.35)] hover:drop-shadow-[0_0_24px_rgba(59,130,246,0.55)] transition-all"
               >
                 Get Started
               </Motion.a>
@@ -121,7 +133,7 @@ export default function Navbar() {
                   whileHover={{ scale: 1.1 }}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-2xl font-black text-slate-600 hover:text-[#0A2540] uppercase tracking-widest"
+                  className={`text-2xl font-black ${isActive(link.href) ? 'text-blue-600' : 'text-slate-600 hover:text-[#0A2540]'} uppercase tracking-widest`}
                 >
                   {link.label}
                 </Motion.a>

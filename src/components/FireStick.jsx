@@ -35,7 +35,7 @@ export default function FireStick() {
             <div className="absolute -inset-12 bg-blue-600/10 rounded-full blur-[80px]" />
             <div className="relative">
               {/* TV Frame */}
-              <div className="relative bg-gradient-to-b from-[#0B2A4A] to-[#0A2540] shape-card p-3 shadow-[0_20px_60px_rgba(0,0,0,0.8)] border border-white/5">
+              <div className="relative bg-gradient-to-b from-[#111827] to-[#0B1220] shape-card p-3 shadow-[0_20px_60px_rgba(0,0,0,0.8)] border border-white/5">
                 <div className="relative shape-media overflow-hidden aspect-video">
                   <img
                     src={heroTv}
@@ -44,7 +44,6 @@ export default function FireStick() {
                     decoding="async"
                     width={600}
                     height={400}
-                    alt="Smart TV streaming"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
@@ -119,7 +118,7 @@ export default function FireStick() {
                 { icon: Headphones, value: '24/7', label: 'Support' },
                 { icon: Zap, value: '99.9%', label: 'Uptime' },
               ].map((stat, i) => (
-                <div key={i} className="text-center p-5 bg-white shape-card border border-slate-200 shadow-sm hover:border-blue-400/30 transition-colors">
+                <div key={i} className="card card-hover text-center p-5">
                   <stat.icon size={20} className="text-blue-600 mx-auto mb-3" />
                   <div className="text-2xl sm:text-3xl font-black text-[#0A2540]">{stat.value}</div>
                   <div className="text-[11px] text-slate-500 mt-1 uppercase tracking-wider font-medium">{stat.label}</div>

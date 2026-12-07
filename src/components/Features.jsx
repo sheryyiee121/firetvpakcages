@@ -19,7 +19,7 @@ export default function Features() {
 
       <div className="relative w-full max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12">
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 shape-chip bg-blue-500/10 border border-blue-500/25 mb-6">
+          <div className="eyebrow mb-6">
             <span className="text-blue-600 text-xs font-bold uppercase tracking-widest">Firestick • Sky Glass • 4K • 8K</span>
           </div>
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#0A2540] mb-5">
@@ -34,7 +34,7 @@ export default function Features() {
           {features.map((f, i) => (
             <div
               key={i}
-              className="group relative bg-white shape-card p-7 border border-slate-200 shadow-sm hover:border-blue-400/40 hover:shadow-md transition-all duration-500 hover:-translate-y-2"
+              className="group relative card card-hover p-7"
             >
               <div className="absolute inset-0 shape-card bg-gradient-to-br from-blue-500/[0.06] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               <div className="relative">

@@ -19,7 +19,7 @@ const wallPosters = [
 
 export default function Hero() {
   return (
-    <section id="home" className="relative min-h-screen flex items-center overflow-hidden bg-[#0A2540]">
+    <section id="home" className="relative min-h-screen flex items-center overflow-hidden bg-[#0B1220]">
       {/* Odyssey / space base */}
       <div className="absolute inset-0">
         <img
@@ -82,11 +82,11 @@ export default function Hero() {
 
       {/* Heavy readability wash — left for copy, right stays visual */}
       <div className="absolute inset-0 bg-gradient-to-r from-black from-[18%] via-black/80 via-[42%] to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0A2540] via-transparent to-black/40" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1220] via-transparent to-black/40" />
       <div className="absolute top-1/4 right-1/3 w-[500px] h-[500px] bg-blue-500/20 rounded-full blur-[200px]" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-800/30 rounded-full blur-[150px]" />
 
-      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12 pt-32 pb-20">
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12 pt-24 pb-20">
         <div className="max-w-3xl">
           <div className="inline-flex items-center gap-2 px-4 py-2 shape-chip border border-blue-400/30 bg-blue-500/10 mb-8">
             <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />

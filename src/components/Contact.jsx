@@ -40,7 +40,7 @@ export default function Contact() {
 
       <div className="relative w-full max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12">
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 shape-chip bg-blue-500/10 border border-blue-500/25 mb-6">
+          <div className="eyebrow mb-6">
             <MessageCircle size={14} className="text-blue-600" />
             <span className="text-blue-600 text-xs font-bold uppercase tracking-widest">Get In Touch</span>
           </div>
@@ -88,12 +88,12 @@ export default function Contact() {
                 decoding="async"
                 width={480}
                 height={192}
-                className="w-full h-48 object-cover opacity-60"
+                className="w-full h-48 object-cover"
               />
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="bg-white shape-card p-8 border border-slate-200 shadow-sm backdrop-blur-sm">
+          <form onSubmit={handleSubmit} className="card p-8">
             <div className="space-y-5">
               <div>
                 <label className="block text-slate-600 text-sm font-medium mb-2">Full Name</label>

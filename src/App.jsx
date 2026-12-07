@@ -26,6 +26,9 @@ function SectionFallback() {
   return <div className="min-h-[200px]" aria-hidden="true" />
 }
 
+// NOTE (round 4): the navbar is sticky and occupies its own space in the
+// normal flow, so sub-pages need no top padding to clear it. The old
+// pt-16/pt-24 wrappers existed only because the navbar used to be `fixed`.
 function PageLayout({ children }) {
   return (
     <div className="w-full min-h-screen bg-white text-[#0A2540] antialiased">
@@ -48,7 +51,7 @@ function App() {
   if (path === '/blog') {
     return (
       <PageLayout>
-        <div className="pt-24 min-h-[70vh]">
+        <div className="min-h-[70vh]">
           <Blog />
         </div>
       </PageLayout>
@@ -58,7 +61,7 @@ function App() {
   if (path === '/pricing') {
     return (
       <PageLayout>
-        <div className="pt-16 min-h-[70vh]">
+        <div className="min-h-[70vh]">
           <Pricing />
         </div>
       </PageLayout>
@@ -68,7 +71,7 @@ function App() {
   if (path === '/setup') {
     return (
       <PageLayout>
-        <div className="pt-16 min-h-[70vh]">
+        <div className="min-h-[70vh]">
           <Setup />
         </div>
       </PageLayout>
@@ -78,7 +81,7 @@ function App() {
   if (path === '/faq') {
     return (
       <PageLayout>
-        <div className="pt-16 min-h-[70vh]">
+        <div className="min-h-[70vh]">
           <FAQ />
         </div>
       </PageLayout>
@@ -88,7 +91,7 @@ function App() {
   if (path === '/contact') {
     return (
       <PageLayout>
-        <div className="pt-16 min-h-[70vh]">
+        <div className="min-h-[70vh]">
           <Contact />
         </div>
       </PageLayout>
@@ -119,16 +122,25 @@ function App() {
     )
   }
 
+  // Homepage — conversion order per the brief: hero, packages, benefits,
+  // devices, content, setup, FAQ, contact. Setup and FAQ reuse the existing
+  // route components (no new copy); they are lazy, so they need Suspense here.
   return (
     <div className="w-full min-h-screen bg-white text-[#0A2540] antialiased">
       <SeoHead />
       <Navbar />
       <Hero />
-      <Sliders />
-      <Trending />
+      <Pricing />
       <Features />
       <FireStick />
-      <Pricing />
+      <Trending />
+      <Sliders />
+      <Suspense fallback={<SectionFallback />}>
+        <Setup />
+      </Suspense>
+      <Suspense fallback={<SectionFallback />}>
+        <FAQ />
+      </Suspense>
       <Contact />
       <Footer />
       <FloatingWhatsApp />

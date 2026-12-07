@@ -47,7 +47,7 @@ export default function Trending() {
         <div className="absolute inset-0">
           <img src={featured.img} alt="" className="w-full h-full object-cover" loading="lazy" decoding="async" />
           <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0A2540] via-transparent to-black/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B1220] via-transparent to-black/40" />
         </div>
 
         <div className="relative z-10 h-full flex items-end pb-20">
@@ -91,15 +91,16 @@ export default function Trending() {
         </div>
       </div>
 
-      {/* ── TRENDING NOW ── */}
+      {/* ── TRENDING NOW + CONTINUE WATCHING — dark rails (streaming-platform look) ── */}
+      <div className="relative bg-[#0B1220]">
       <div className="relative py-16">
         <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12">
           <div className="flex items-center justify-between mb-8">
             <div className="flex items-center gap-3">
               <div className="w-1.5 h-8 bg-blue-600 rounded-full" />
-              <h3 className="text-[#0A2540] font-black text-2xl">Trending Now</h3>
+              <h3 className="text-white font-black text-2xl">Trending Now</h3>
             </div>
-            <a href="#pricing" className="flex items-center gap-1 text-blue-600 text-sm font-semibold hover:text-blue-700 transition-colors">
+            <a href="#pricing" className="flex items-center gap-1 text-sky-400 text-sm font-semibold hover:text-sky-300 transition-colors">
               View All <ChevronRight size={16} />
             </a>
           </div>
@@ -107,7 +108,7 @@ export default function Trending() {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
             {trendingMovies.map((movie, i) => (
               <div key={i} className="group cursor-pointer">
-                <div className="relative shape-media overflow-hidden aspect-[2/3] mb-3 shadow-lg">
+                <div className="relative shape-media overflow-hidden aspect-[2/3] mb-3 shadow-lg ring-1 ring-white/10">
                   <img src={movie.img} alt={movie.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy" decoding="async" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
@@ -133,8 +134,8 @@ export default function Trending() {
                     </div>
                   </div>
                 </div>
-                <h4 className="text-[#0A2540] font-bold text-sm group-hover:text-blue-600 transition-colors">{movie.title}</h4>
-                <p className="text-slate-500 text-xs mt-0.5">{movie.genre}</p>
+                <h4 className="text-white font-bold text-sm group-hover:text-sky-300 transition-colors">{movie.title}</h4>
+                <p className="text-[#94A3B8] text-xs mt-0.5">{movie.genre}</p>
               </div>
             ))}
           </div>
@@ -147,14 +148,14 @@ export default function Trending() {
           <div className="flex items-center justify-between mb-8">
             <div className="flex items-center gap-3">
               <div className="w-1.5 h-8 bg-blue-600 rounded-full" />
-              <h3 className="text-[#0A2540] font-black text-2xl">Continue Watching</h3>
+              <h3 className="text-white font-black text-2xl">Continue Watching</h3>
             </div>
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {continueWatching.map((show, i) => (
               <div key={i} className="group cursor-pointer">
-                <div className="relative shape-media overflow-hidden aspect-video mb-3 shadow-lg">
+                <div className="relative shape-media overflow-hidden aspect-video mb-3 shadow-lg ring-1 ring-white/10">
                   <img src={show.img} alt={show.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
 
@@ -173,12 +174,13 @@ export default function Trending() {
 
                   <span className="absolute top-3 right-3 bg-black/60 backdrop-blur text-white text-[10px] font-bold px-2 py-1 shape-chip">{show.ep}</span>
                 </div>
-                <h4 className="text-[#0A2540] font-bold text-sm group-hover:text-blue-600 transition-colors">{show.title}</h4>
-                <p className="text-slate-500 text-xs mt-0.5">{show.progress}% watched</p>
+                <h4 className="text-white font-bold text-sm group-hover:text-sky-300 transition-colors">{show.title}</h4>
+                <p className="text-[#94A3B8] text-xs mt-0.5">{show.progress}% watched</p>
               </div>
             ))}
           </div>
         </div>
+      </div>
       </div>
 
       {/* ── PLATFORMS + SUBSCRIPTION CTA ── */}

@@ -30,7 +30,7 @@ export default function Setup() {
 
             <div className="relative w-full max-w-4xl mx-auto px-6 sm:px-8">
                 <div className="text-center mb-16">
-                    <div className="inline-flex items-center gap-2 px-4 py-1.5 shape-chip bg-blue-500/10 border border-blue-500/25 mb-6">
+                    <div className="eyebrow mb-6">
                         <span className="text-blue-600 text-xs font-bold uppercase tracking-widest">Installation</span>
                     </div>
                     <h2 className="text-4xl sm:text-5xl font-black text-[#0A2540] mb-5">
@@ -41,7 +41,7 @@ export default function Setup() {
 
                 <div className="grid sm:grid-cols-2 gap-6">
                     {steps.map((step, i) => (
-                        <div key={i} className="p-8 shape-card bg-white border border-slate-200 shadow-sm hover:border-blue-400/30 transition-all duration-300 relative overflow-hidden group">
+                        <div key={i} className="card card-hover p-8 relative overflow-hidden group">
                             <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-blue-600 to-blue-500 opacity-0 group-hover:opacity-100 transition-opacity" />
                             <div className="w-12 h-12 shape-tile bg-blue-500/10 flex items-center justify-center mb-6">
                                 <step.icon size={24} className="text-blue-600" />
