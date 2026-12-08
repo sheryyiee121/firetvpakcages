@@ -1,31 +1,31 @@
 import { Play, ChevronRight } from 'lucide-react'
+import heroBg from '../assets/hero-bg.jpg'
+import heroTv from '../assets/hero-tv.jpg'
+import posterNeon from '../assets/poster-neon.jpg'
+import posterSpace from '../assets/poster-space.jpg'
+import posterFantasy from '../assets/poster-fantasy.jpg'
+import posterOcean from '../assets/poster-ocean.jpg'
 
 const wallPosters = [
-  'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&q=60&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&q=60&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=400&q=60&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1574375927938-d5a98e8d7e28?w=400&q=60&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=400&q=60&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1535016120720-40c646be5580?w=400&q=60&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400&q=60&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&q=60&auto=format&fit=crop',
+  posterNeon,
+  posterSpace,
+  posterFantasy,
+  posterOcean,
+  posterNeon,
+  posterSpace,
+  posterFantasy,
+  posterOcean,
 ]
 
 export default function Hero() {
   return (
-    <section id="home" className="relative min-h-screen flex items-center overflow-hidden bg-black">
+    <section id="home" className="relative min-h-screen flex items-center overflow-hidden bg-[#0B1220]">
       {/* Odyssey / space base */}
       <div className="absolute inset-0">
         <img
-          src="https://images.unsplash.com/photo-1462331947965-a7a7d89440e9?w=1200&q=70&auto=format&fit=crop"
-          srcSet="
-            https://images.unsplash.com/photo-1462331947965-a7a7d89440e9?w=640&q=60&auto=format&fit=crop 640w,
-            https://images.unsplash.com/photo-1462331947965-a7a7d89440e9?w=1200&q=70&auto=format&fit=crop 1200w,
-            https://images.unsplash.com/photo-1462331947965-a7a7d89440e9?w=1800&q=70&auto=format&fit=crop 1800w
-          "
-          sizes="100vw"
-          width={1200}
-          height={800}
+          src={heroBg}
+          width={1920}
+          height={1280}
           fetchPriority="high"
           decoding="async"
           alt=""
@@ -39,7 +39,7 @@ export default function Hero() {
       <div className="absolute inset-y-0 right-0 w-full lg:w-[62%] opacity-90 pointer-events-none">
         <div className="absolute inset-0 grid grid-cols-4 gap-2 p-3 sm:p-4 rotate-[-6deg] scale-110 origin-right">
           {wallPosters.concat(wallPosters).slice(0, 16).map((src, i) => (
-            <div key={i} className="relative aspect-[2/3] overflow-hidden rounded-md shadow-[0_12px_40px_rgba(0,0,0,0.65)] ring-1 ring-white/10">
+            <div key={i} className="relative aspect-[2/3] overflow-hidden shape-media shadow-[0_12px_40px_rgba(0,0,0,0.65)] ring-1 ring-white/10">
               <img src={src} alt="" className="h-full w-full max-w-none object-cover" loading={i > 3 ? 'lazy' : 'eager'} decoding="async" referrerPolicy="no-referrer" />
             </div>
           ))}
@@ -48,10 +48,10 @@ export default function Hero() {
 
       {/* Giant TV + apps frame */}
       <div className="absolute right-[-4%] xl:right-[4%] top-1/2 -translate-y-1/2 hidden lg:block w-[min(52vw,720px)] pointer-events-none z-[2]">
-        <div className="relative rounded-[1.4rem] bg-[#111] p-2.5 shadow-[0_40px_120px_rgba(0,0,0,0.85)] ring-1 ring-white/15">
-          <div className="relative overflow-hidden rounded-[1rem] aspect-video">
+        <div className="relative shape-card bg-[#0B2A4A] p-2.5 shadow-[0_40px_120px_rgba(0,0,0,0.85)] ring-1 ring-white/15">
+          <div className="relative overflow-hidden shape-media aspect-video">
             <img
-              src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1200&q=80&auto=format&fit=crop"
+              src={heroTv}
               alt="Live TV streaming on screen"
               className="absolute inset-0 h-full w-full max-w-none object-cover"
               decoding="async"
@@ -59,14 +59,14 @@ export default function Hero() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-black/20" />
             <div className="absolute top-4 left-4 flex gap-2">
-              <span className="bg-sky-500 text-white text-[10px] font-black px-2 py-1 rounded">LIVE</span>
-              <span className="bg-black/60 text-white text-[10px] font-bold px-2 py-1 rounded">4K</span>
-              <span className="bg-black/60 text-white text-[10px] font-bold px-2 py-1 rounded">8K</span>
+              <span className="bg-rose-600 text-white text-[10px] font-black px-2 py-1 shape-chip">LIVE</span>
+              <span className="bg-black/60 text-white text-[10px] font-bold px-2 py-1 shape-chip">4K</span>
+              <span className="bg-black/60 text-white text-[10px] font-bold px-2 py-1 shape-chip">8K</span>
             </div>
             <div className="absolute bottom-4 left-4 right-4">
               <div className="flex gap-2 mb-3">
                 {['Netflix', 'Prime', 'Disney+', 'Sky', 'Sports'].map((app) => (
-                  <span key={app} className="text-[10px] font-bold tracking-wide text-white/90 bg-white/10 backdrop-blur-sm px-2.5 py-1 rounded-md ring-1 ring-white/15">
+                  <span key={app} className="text-[10px] font-bold tracking-wide text-white/90 bg-white/10 backdrop-blur-sm px-2.5 py-1 shape-chip border border-white/15">
                     {app}
                   </span>
                 ))}
@@ -82,44 +82,44 @@ export default function Hero() {
 
       {/* Heavy readability wash — left for copy, right stays visual */}
       <div className="absolute inset-0 bg-gradient-to-r from-black from-[18%] via-black/80 via-[42%] to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-black/40" />
-      <div className="absolute top-1/4 right-1/3 w-[500px] h-[500px] bg-sky-600/10 rounded-full blur-[200px]" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-cyan-900/15 rounded-full blur-[150px]" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1220] via-transparent to-black/40" />
+      <div className="absolute top-1/4 right-1/3 w-[500px] h-[500px] bg-blue-500/20 rounded-full blur-[200px]" />
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-800/30 rounded-full blur-[150px]" />
 
-      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12 pt-32 pb-20">
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12 pt-24 pb-20">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-sky-500/20 bg-sky-500/5 mb-8">
-            <span className="w-2 h-2 rounded-full bg-sky-500 animate-pulse" />
-            <span className="text-sky-400 text-sm font-semibold">Now Streaming in 4K & 8K Ultra HD</span>
+          <div className="inline-flex items-center gap-2 px-4 py-2 shape-chip border border-blue-400/30 bg-blue-500/10 mb-8">
+            <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
+            <span className="text-blue-300 text-sm font-semibold">Now Streaming in 4K & 8K Ultra HD</span>
           </div>
 
           <h1 className="text-5xl sm:text-6xl lg:text-[5.5rem] font-black text-white leading-[1.02] mb-6">
             Stream Your{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 via-sky-400 to-cyan-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-400 to-blue-300">
               Favorites
             </span>
             ,<br />Your Way.
           </h1>
 
-          <p className="text-gray-400 text-lg sm:text-xl max-w-xl mb-10 leading-relaxed">
-            Premium IPTV for <strong className="text-gray-300 font-semibold">Amazon Firestick</strong>,{' '}
-            <strong className="text-gray-300 font-semibold">Sky Glass</strong>,{' '}
-            <strong className="text-gray-300 font-semibold">Fire TV Stick 4K</strong> & all Smart TVs — 28,000+ live channels, sports, movies in stunning <strong className="text-sky-400 font-semibold">4K & 8K</strong> across the UK.
+          <p className="text-[#CBD5E1] text-lg sm:text-xl max-w-xl mb-10 leading-relaxed">
+            Premium IPTV for <strong className="text-white font-semibold">Amazon Firestick</strong>,{' '}
+            <strong className="text-white font-semibold">Sky Glass</strong>,{' '}
+            <strong className="text-white font-semibold">Fire TV Stick 4K</strong> & all Smart TVs — 28,000+ live channels, sports, movies in stunning <strong className="text-blue-300 font-semibold">4K & 8K</strong> across the UK.
           </p>
 
           <div className="flex flex-wrap gap-4 mb-14">
             <a
               href="#pricing"
-              className="group inline-flex items-center gap-2.5 bg-gradient-to-r from-sky-500 via-sky-400 to-cyan-400 text-white font-bold px-8 py-4 rounded-xl text-base ring-1 ring-sky-400/30 hover:from-sky-400 hover:via-sky-300 hover:to-cyan-300 hover:shadow-[0_8px_40px_rgba(56,189,248,0.45)] transition-all duration-300"
+              className="group inline-flex items-center gap-2.5 bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 text-white font-bold px-8 py-4 shape-btn text-base hover:from-blue-500 hover:via-sky-400 hover:to-sky-400 hover:drop-shadow-[0_8px_30px_rgba(59,130,246,0.45)] transition-all duration-300"
             >
               View Packages
               <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform" />
             </a>
             <a
               href="#contact"
-              className="group inline-flex items-center gap-2.5 bg-white/5 border border-white/10 text-white font-bold px-8 py-4 rounded-xl text-base hover:bg-sky-500/10 hover:border-sky-400/40 transition-all duration-300 backdrop-blur-sm"
+              className="group inline-flex items-center gap-2.5 bg-white/5 border border-white/10 text-white font-bold px-8 py-4 shape-btn text-base hover:bg-blue-500/10 hover:border-blue-400/40 transition-all duration-300 backdrop-blur-sm"
             >
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-sky-500 to-cyan-400 flex items-center justify-center">
+              <div className="w-8 h-8 shape-tile bg-gradient-to-br from-blue-600 to-sky-500 flex items-center justify-center">
                 <Play size={14} className="text-white ml-0.5 fill-white" />
               </div>
               Contact Us
@@ -135,8 +135,8 @@ export default function Hero() {
               { value: '99.9%', label: 'Uptime', highlight: false },
             ].map((s, i) => (
               <div key={i} className="text-center">
-                <div className={`text-3xl sm:text-4xl font-black ${s.highlight ? 'text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-cyan-400' : 'text-white'}`}>{s.value}</div>
-                <div className="text-xs text-gray-500 mt-1 font-medium uppercase tracking-wider">{s.label}</div>
+                <div className={`text-3xl sm:text-4xl font-black ${s.highlight ? 'text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-sky-400' : 'text-white'}`}>{s.value}</div>
+                <div className="text-xs text-[#94A3B8] mt-1 font-medium uppercase tracking-wider">{s.label}</div>
               </div>
             ))}
           </div>
