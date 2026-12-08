@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://firstvpacakges.co.uk/sitemap.xml
+Sitemap: https://www.yalotvpackages.store/sitemap.xml

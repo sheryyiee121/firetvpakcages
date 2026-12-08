@@ -16,7 +16,7 @@ export default function Privacy() {
             <h2 className="text-xl font-bold text-[#0A2540] mb-3">1. Who we are</h2>
             <p>
               This policy explains how Quick TV Packages uses information when you visit{' '}
-              <a href="https://firstvpacakges.co.uk/" className="text-blue-600 hover:underline">firstvpacakges.co.uk</a>
+              <a href="https://www.yalotvpackages.store/" className="text-blue-600 hover:underline">yalotvpackages.store</a>
               {' '}or contact us about an IPTV subscription.
             </p>
           </section>
