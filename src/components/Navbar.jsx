@@ -39,8 +39,8 @@ export default function Navbar() {
               className="w-full bg-black/40 backdrop-blur-md border-b border-white/5"
             >
               <div className="max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12 py-2 flex justify-end gap-6 text-xs text-gray-400">
-                <a href="tel:+15187340930" className="flex items-center gap-1.5 hover:text-sky-400 transition-colors">
-                  <Phone size={11} /> +1 (518) 734-0930
+                <a href="tel:+447307389955" className="flex items-center gap-1.5 hover:text-sky-400 transition-colors">
+                  <Phone size={11} /> +44 7307389955
                 </a>
                 <a href="mailto:lumonstudios2026@gmail.com" className="flex items-center gap-1.5 hover:text-sky-400 transition-colors">
                   <Mail size={11} /> lumonstudios2026@gmail.com

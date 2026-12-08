@@ -57,7 +57,7 @@ const sections = [
     {
         heading: '9. Contact us',
         paragraphs: [
-            'For orders, support or refund requests, contact us by email at lumonstudios2026@gmail.com or by phone or WhatsApp on +1 (518) 734-0930.',
+            'For orders, support or refund requests, contact us by email at lumonstudios2026@gmail.com or by phone or WhatsApp on +44 7307389955.',
         ],
     },
 ]

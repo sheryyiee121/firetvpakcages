@@ -26,7 +26,7 @@ export default function Privacy() {
             <p className="mb-4">We may collect:</p>
             <ul className="list-disc pl-5 space-y-2">
               <li>Name, email address and message if you submit the contact form (this opens WhatsApp with those details).</li>
-              <li>Phone number if you call or message us on WhatsApp (+1 (518) 734-0930).</li>
+              <li>Phone number if you call or message us on WhatsApp (+44 7307389955).</li>
               <li>Technical data such as browser type, pages viewed and approximate location from Google Analytics (GA4), if you allow analytics cookies in your browser.</li>
               <li>Ad-related data if Google AdSense is shown on the site.</li>
             </ul>
@@ -68,7 +68,7 @@ export default function Privacy() {
               <a href="mailto:lumonstudios2026@gmail.com" className="text-sky-400 hover:underline">lumonstudios2026@gmail.com</a>
               <br />
               Phone / WhatsApp:{' '}
-              <a href="tel:+15187340930" className="text-sky-400 hover:underline">+1 (518) 734-0930</a>
+              <a href="tel:+447307389955" className="text-sky-400 hover:underline">+44 7307389955</a>
             </p>
           </section>
         </div>
