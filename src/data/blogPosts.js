@@ -1,9 +1,27 @@
 /**
  * UK-focused IPTV blog posts — keyword-rich content for search visibility.
- * Slugs use #blog-{slug} anchors (main #blog nav route unchanged).
+ * Articles are available at /blog/{slug}.
  */
 
 export const blogPosts = [
+  {
+    slug: 'iptv-subscription-for-firestick-uk',
+    tag: 'Firestick Guide',
+    title: 'IPTV Subscription for Firestick UK: Setup, Costs & What to Check',
+    desc: 'A practical UK guide to choosing an IPTV subscription for Firestick, checking package costs and device limits, and setting up a compatible player.',
+    img: 'https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=600&q=70&auto=format&fit=crop',
+    time: '7 min read',
+    date: '2026-12-13',
+    keywords: ['iptv subscription for firestick', 'iptv firestick uk', 'firestick subscriptions', 'firestick service'],
+    content: [
+      'An IPTV subscription for Firestick is a service account used with a compatible player app on an Amazon Fire TV device. The Fire TV Stick is the hardware; the subscription and player app are separate. Before choosing a package, check that the provider supports your specific device and explains how activation works.',
+      'Compare the full subscription price and billing period rather than only the monthly equivalent. Check how many devices can be used at the same time, whether the plan renews automatically, what support is included, and how to cancel. Our current options and stated device limits are on the Firestick packages pricing page.',
+      'For setup, connect the Fire TV Stick to your television and internet, install the player recommended by your provider from an official app store where available, and enter the login details supplied to you. Some players use a username and password; others accept a playlist URL. Only use credentials and installation instructions from a service you trust.',
+      'A stable connection matters more than a headline speed alone. Place the Firestick where Wi-Fi reception is strong, close unused streaming apps, and restart the router and device if playback stops. Higher-resolution video uses more bandwidth, and actual performance depends on your broadband, home network, device and source stream.',
+      'If a channel or programme does not load, note the app, device and error message before contacting support. Do not share your password publicly. A helpful provider should be able to explain supported devices, connection requirements, package limits and troubleshooting steps clearly.',
+      'For a step-by-step device walkthrough, see our Fire Stick setup guide. To compare current package terms and prices, visit the pricing page before placing an order.',
+    ],
+  },
   {
     slug: 'sky-glass-firestick-subscription-price-uk',
     tag: 'Pricing Guide',
@@ -14,12 +32,12 @@ export const blogPosts = [
     date: '2026-10-26',
     keywords: ['sky glass firestick subscription price', 'firestick packages', 'how much is a firestick subscription', 'sky glass subscription firestick'],
     content: [
-      'If you searched “Sky Glass Firestick subscription price”, you want a clear UK figure — not a hidden contract. In 2026, a Firestick package that also works on Sky Glass starts at £19 for one month. The most popular Sky Glass Firestick subscription is £49 for six months. Premium is £69 for a full year, and Ultimate is £89 per year for 8K and unlimited devices.',
-      'That Sky Glass Firestick subscription price is far lower than a typical Sky Glass TV + Sky Sports bundle, which often runs £70–£90 every month. One IPTV login covers Amazon Fire Stick, Fire TV Stick 4K, Sky Glass, and Smart TVs — so you are not paying twice for the same live channels.',
-      'How much is a Firestick subscription in the UK right now? Basic: £19 / 1 month (HD + 4K, 2 devices). Standard: £49 / 6 months (4K + 8K, 3 devices, Firestick + Sky Glass). Premium: £69 / 1 year (5 devices, priority support). Ultimate: £89 / 1 year (unlimited devices, 8K, VIP support). There is no 12-month Sky-style lock-in on these Firestick packages.',
-      'Sky Glass owners should pick Standard or above so 4K and 8K streams match the panel. Firestick TV packages on Basic still look excellent on a Fire TV Stick 4K for news, movies, and Premier League in HD/4K. All plans include 28,000+ live channels and UK WhatsApp support.',
-      'When you compare Firestick packages UK vs paying Sky separately, the maths is simple: six months of Standard (£49) is less than one month of many Sky Sports add-ons. You keep your Sky Glass as the screen and use IPTV as the channel source.',
-      'Ready to lock a Sky Glass Firestick subscription price you can actually budget for? Open our pricing section, pick a plan, and message us on WhatsApp for instant activation.',
+      'If you are comparing Sky Glass Firestick subscription prices, separate the cost of the TV hardware from the cost of a streaming subscription. The packages listed here are service plans for compatible devices; they are not a Sky Glass television plan. Check the current pricing page for the price and duration of each option before ordering.',
+      'The plan shown on the pricing page lists supported devices and simultaneous-device limits. Confirm that your chosen plan includes the devices you intend to use, including a Fire TV Stick or Sky Glass, and check whether your player app is compatible. Compatibility can depend on the app and device model.',
+      'To compare the subscription price, divide the stated total by the number of months, then consider the full commitment and renewal terms. Do not assume a longer plan is better value unless its duration, device allowance, refund conditions and renewal details suit your needs.',
+      'Video quality depends on the source, app, device and internet connection. If you have a 4K television, verify that the player and stream support the format and that your network can sustain playback. A device label alone does not guarantee every channel will be available in 4K.',
+      'Before purchasing, compare the current package terms with your existing TV subscriptions and check any cancellation fees or contract commitments on those services. Costs and features can change, so use the live pricing page rather than an old search result to make your decision.',
+      'For a current package comparison, visit the pricing page. If you need help checking whether your Firestick or Sky Glass model is supported, contact the team before ordering.',
     ],
   },
   {
@@ -315,6 +333,15 @@ export const blogPosts = [
 
 export function getBlogPost(slug) {
   return blogPosts.find((p) => p.slug === slug)
+}
+
+export function formatBlogDate(date) {
+  const [year, month, day] = date.split('-').map(Number)
+  return new Date(year, month - 1, day).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })
 }
 
 export function getAllBlogSlugs() {

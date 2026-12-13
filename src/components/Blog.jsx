@@ -1,12 +1,5 @@
-import { useEffect, useState } from 'react'
-import { ArrowRight, Clock, Play, Tag } from 'lucide-react'
-import { blogPosts } from '../data/blogPosts'
-
-function getSlugFromHash() {
-  const hash = window.location.hash.replace(/^#/, '')
-  if (hash.startsWith('blog-')) return hash.slice(5)
-  return null
-}
+import { ArrowRight, Clock, Play } from 'lucide-react'
+import { blogPosts, formatBlogDate } from '../data/blogPosts'
 
 function BlogCard({ post }) {
   return (
@@ -35,7 +28,7 @@ function BlogCard({ post }) {
           <Clock size={12} />
           <span>{post.time}</span>
           <span>•</span>
-          <time dateTime={post.date}>{new Date(post.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</time>
+          <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
         </div>
         <h3 className="text-[#0A2540] font-bold text-lg mb-3 group-hover:text-blue-600 transition-colors leading-snug">
           {post.title}
@@ -47,7 +40,7 @@ function BlogCard({ post }) {
           ))}
         </div>
         <a
-          href={`#blog-${post.slug}`}
+          href={`/blog/${post.slug}`}
           className="inline-flex items-center gap-2 text-blue-600 text-sm font-bold group-hover:gap-3 transition-all"
         >
           READ MORE <ArrowRight size={14} />
@@ -57,85 +50,7 @@ function BlogCard({ post }) {
   )
 }
 
-function FullBlogArticle({ post, highlighted }) {
-  return (
-    <article
-      id={`blog-${post.slug}`}
-      className={`blog-article-deferred scroll-mt-28 card overflow-hidden ${
-        highlighted ? 'border-blue-500/40 shadow-[0_0_40px_rgba(37,99,235,0.12)]' : ''
-      }`}
-      itemScope
-      itemType="https://schema.org/BlogPosting"
-    >
-      <div className="relative aspect-[21/9] sm:aspect-[3/1] overflow-hidden">
-        <img src={post.img} alt={post.title} className="w-full h-full object-cover" itemProp="image" loading="lazy" decoding="async" width={800} height={380} />
-        <span className="absolute top-5 left-5 bg-blue-600 text-white text-xs font-bold px-3 py-1.5 shape-chip">{post.tag}</span>
-      </div>
-
-      <div className="p-8 sm:p-10">
-        <div className="flex flex-wrap items-center gap-3 text-slate-500 text-sm mb-4">
-          <Clock size={14} />
-          <span>{post.time}</span>
-          <span>•</span>
-          <time dateTime={post.date} itemProp="datePublished">
-            {new Date(post.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
-          </time>
-        </div>
-
-        <h3 className="text-2xl sm:text-3xl font-black text-[#0A2540] mb-4 leading-tight" itemProp="headline">
-          {post.title}
-        </h3>
-
-        <p className="text-slate-600 text-base sm:text-lg mb-6 leading-relaxed" itemProp="description">{post.desc}</p>
-
-        <div className="flex flex-wrap gap-2 mb-8 pb-8 border-b border-slate-200">
-          <Tag size={14} className="text-blue-600 mt-0.5 shrink-0" />
-          {post.keywords.map((kw) => (
-            <span key={kw} className="text-xs text-blue-700 bg-blue-500/10 border border-blue-500/25 px-3 py-1 shape-chip">{kw}</span>
-          ))}
-        </div>
-
-        <div className="space-y-5" itemProp="articleBody">
-          {post.content.map((paragraph, i) => (
-            <p key={i} className="text-slate-700 text-base leading-relaxed">{paragraph}</p>
-          ))}
-        </div>
-
-        <div className="mt-8 p-5 sm:p-6 shape-card bg-gradient-to-r from-blue-500/10 to-blue-500/5 border border-blue-500/25">
-          <p className="text-[#0A2540] font-bold mb-1">Ready to start streaming?</p>
-          <p className="text-slate-600 text-sm mb-4">
-            IPTV packages from £49 Standard, £69 Premium, £89 Ultimate — Fire Stick, Sky Glass & Smart TV compatible.
-          </p>
-          <a
-            href="#pricing"
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 via-blue-500 to-blue-500 text-white font-bold text-sm px-6 py-3 shape-btn hover:drop-shadow-[0_8px_24px_rgba(59,130,246,0.4)] transition-all"
-          >
-            View IPTV Packages <ArrowRight size={14} />
-          </a>
-        </div>
-      </div>
-    </article>
-  )
-}
-
 export default function Blog() {
-  const [activeSlug, setActiveSlug] = useState(getSlugFromHash)
-
-  useEffect(() => {
-    const sync = () => {
-      const slug = getSlugFromHash()
-      setActiveSlug(slug)
-      if (slug) {
-        setTimeout(() => {
-          document.getElementById(`blog-${slug}`)?.scrollIntoView({ behavior: 'smooth' })
-        }, 100)
-      }
-    }
-    sync()
-    window.addEventListener('hashchange', sync)
-    return () => window.removeEventListener('hashchange', sync)
-  }, [])
-
   return (
     <section id="blog" className="relative py-28 bg-white overflow-hidden">
       <div className="absolute top-0 left-1/3 w-[500px] h-[500px] bg-blue-900/20 rounded-full blur-[180px]" />
@@ -157,21 +72,6 @@ export default function Blog() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
           {blogPosts.map((post) => (
             <BlogCard key={post.slug} post={post} />
-          ))}
-        </div>
-
-        <div className="mb-12">
-          <h3 className="text-2xl sm:text-3xl font-black text-[#0A2540] mb-2">All Articles</h3>
-          <p className="text-slate-500">Full IPTV guides for UK Fire Stick, Sky Glass, and Smart TV streaming.</p>
-        </div>
-
-        <div className="space-y-12 max-w-4xl mx-auto">
-          {blogPosts.map((post) => (
-            <FullBlogArticle
-              key={post.slug}
-              post={post}
-              highlighted={activeSlug === post.slug}
-            />
           ))}
         </div>
       </div>

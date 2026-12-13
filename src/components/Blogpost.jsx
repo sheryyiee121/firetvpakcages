@@ -1,34 +1,19 @@
-import { Link, Navigate, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Clock } from 'lucide-react'
 import SeoHead from './SeoHead'
-import { blogPosts, getBlogPost } from '../data/blogPosts'
-import { SITE_URL } from '../seo/seoConfig'
-
-const ORG_ID = `${SITE_URL}/#organization`
-
-// One BlogPosting per article page, pointing at that page's real URL (fixes F-07 and F-08).
-function articleSchema(post) {
-    const url = `${SITE_URL}/blog/${post.slug}`
-    return {
-        '@type': 'BlogPosting',
-        '@id': `${url}#article`,
-        headline: post.title,
-        description: post.desc,
-        image: post.img,
-        datePublished: post.date, // ISO 8601
-        author: { '@id': ORG_ID },
-        publisher: { '@id': ORG_ID },
-        mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-        url,
-        inLanguage: 'en-GB',
-    }
-}
+import { blogPosts, formatBlogDate, getBlogPost } from '../data/blogPosts'
 
 export default function BlogPost() {
-    const { slug } = useParams()
+    const slug = window.location.pathname.split('/').filter(Boolean).pop()
     const post = getBlogPost(slug)
 
-    if (!post) return <Navigate to="/#blog" replace />
+    if (!post) {
+        return (
+            <main className="min-h-[60vh] flex flex-col items-center justify-center px-6 text-center">
+                <h1 className="text-3xl font-black text-[#0A2540] mb-3">Article not found</h1>
+                <a href="/blog" className="text-blue-600 font-semibold hover:underline">Browse all IPTV guides</a>
+            </main>
+        )
+    }
 
     const more = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3)
     const heroImg = post.img.replace('w=600', 'w=1200')
@@ -39,16 +24,15 @@ export default function BlogPost() {
                 title={post.seoTitle ?? post.title}
                 description={post.desc}
                 path={`/blog/${post.slug}`}
-                extraSchema={[articleSchema(post)]}
             />
 
             <article className="max-w-4xl mx-auto px-6 sm:px-8">
-                <Link
-                    to="/#blog"
+                <a
+                    href="/blog"
                     className="inline-flex items-center gap-2 text-blue-600 text-sm font-semibold mb-8 hover:gap-3 transition-all"
                 >
                     <ArrowLeft size={14} /> All IPTV guides
-                </Link>
+                </a>
 
                 <div className="relative aspect-[21/9] sm:aspect-[3/1] overflow-hidden shape-card mb-8">
                     <img
@@ -70,9 +54,7 @@ export default function BlogPost() {
                     <Clock size={14} />
                     <span>{post.time}</span>
                     <span>•</span>
-                    <time dateTime={post.date}>
-                        {new Date(post.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
-                    </time>
+                    <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
                 </div>
 
                 <h1 className="text-3xl sm:text-4xl font-black text-[#0A2540] mb-4 leading-tight">{post.title}</h1>
@@ -91,12 +73,15 @@ export default function BlogPost() {
                     <p className="text-slate-600 text-sm mb-4">
                         IPTV packages from £49 Standard, £69 Premium, £89 Ultimate — Fire Stick, Sky Glass & Smart TV compatible.
                     </p>
-                    <Link
-                        to="/#pricing"
+                    <a
+                        href="/pricing"
                         className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 via-blue-500 to-blue-500 text-white font-bold text-sm px-6 py-3 shape-btn hover:drop-shadow-[0_8px_24px_rgba(59,130,246,0.4)] transition-all"
                     >
                         View IPTV Packages <ArrowRight size={14} />
-                    </Link>
+                    </a>
+                    <a href="/setup" className="ml-5 text-blue-700 text-sm font-semibold hover:underline">
+                        Read the Fire Stick setup guide
+                    </a>
                 </div>
             </article>
 
@@ -106,9 +91,9 @@ export default function BlogPost() {
                     <ul className="space-y-3">
                         {more.map((p) => (
                             <li key={p.slug}>
-                                <Link to={`/blog/${p.slug}`} className="text-blue-600 hover:text-blue-700 font-semibold">
+                                <a href={`/blog/${p.slug}`} className="text-blue-600 hover:text-blue-700 font-semibold">
                                     {p.title}
-                                </Link>
+                                </a>
                             </li>
                         ))}
                     </ul>

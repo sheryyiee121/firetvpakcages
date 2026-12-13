@@ -16,6 +16,7 @@ import { initSpaPageViews } from './lib/analytics'
 // bundle: iOS Safari/Chrome (WebKit) can stall a React.lazy() chunk waterfall for
 // minutes, which left navbar + hero visible and the rest blank.
 const Blog = lazy(() => import('./components/Blog'))
+const BlogPost = lazy(() => import('./components/Blogpost'))
 const Setup = lazy(() => import('./components/Setup'))
 const FAQ = lazy(() => import('./components/FAQ'))
 const About = lazy(() => import('./components/About'))
@@ -55,6 +56,19 @@ function App() {
           <Blog />
         </div>
       </PageLayout>
+    )
+  }
+
+  if (path.startsWith('/blog/')) {
+    return (
+      <div className="w-full min-h-screen bg-white text-[#0A2540] antialiased">
+        <Navbar />
+        <Suspense fallback={<SectionFallback />}>
+          <BlogPost />
+        </Suspense>
+        <Footer />
+        <FloatingWhatsApp />
+      </div>
     )
   }
 

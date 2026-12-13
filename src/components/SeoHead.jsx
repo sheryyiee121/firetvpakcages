@@ -32,7 +32,7 @@ function upsertLink(rel, href) {
   el.setAttribute('href', href)
 }
 
-export default function SeoHead({ title: titleProp, description: descProp, path: pathProp } = {}) {
+export default function SeoHead({ title: titleProp, description: descProp, path: pathProp, extraSchema = [] } = {}) {
   useEffect(() => {
     const path = pathProp || window.location.pathname.replace(/\/$/, '') || '/'
     const page = PAGE_SEO[path]
@@ -67,19 +67,23 @@ export default function SeoHead({ title: titleProp, description: descProp, path:
 
     upsertLink('canonical', canonical)
 
-    const blogSchemas = blogPosts.map((post) => ({
+    const blogSchemas = blogPosts.map((post) => {
+      const articleUrl = `${SITE_URL}/blog/${post.slug}`
+      return {
       '@type': 'BlogPosting',
+      '@id': `${articleUrl}#article`,
       headline: post.title,
       description: post.desc,
       image: post.img,
       datePublished: post.date,
-      author: { '@type': 'Organization', name: SITE_NAME },
-      publisher: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` },
-      mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/blog` },
+      author: { '@id': `${SITE_URL}/#organization` },
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
       keywords: post.keywords.join(', '),
       inLanguage: 'en-GB',
-      url: `${SITE_URL}/blog`,
-    }))
+      url: articleUrl,
+      }
+    })
 
     const jsonLd = {
       '@context': 'https://schema.org',
@@ -94,6 +98,7 @@ export default function SeoHead({ title: titleProp, description: descProp, path:
         },
         {
           '@type': 'Organization',
+          '@id': `${SITE_URL}/#organization`,
           name: SITE_NAME,
           url: `${SITE_URL}/`,
           description: SEO_DESCRIPTION,
@@ -101,22 +106,23 @@ export default function SeoHead({ title: titleProp, description: descProp, path:
         },
         {
           '@type': 'WebPage',
-          '@id': `${SITE_URL}/#webpage`,
-          name: SEO_TITLE,
-          description: SEO_DESCRIPTION,
-          url: `${SITE_URL}/`,
+          '@id': `${canonical}#webpage`,
+          name: title,
+          description,
+          url: canonical,
           isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE_URL}/` },
-          keywords: ALL_SEO_KEYWORDS.join(', '),
+          ...(path === '/' ? { keywords: ALL_SEO_KEYWORDS.join(', ') } : {}),
         },
-        {
+        ...(path === '/blog' ? [{
           '@type': 'Blog',
           name: 'IPTV Packages UK Guides',
           description: 'UK IPTV guides for Fire Stick, Sky Glass, Sky Sports, and premium streaming packages.',
           url: `${SITE_URL}/blog`,
           inLanguage: 'en-GB',
           blogPost: blogSchemas,
-        },
-        ...blogSchemas,
+        }] : []),
+        ...(path.startsWith('/blog/') ? blogSchemas.filter((article) => article.url === canonical) : []),
+        ...extraSchema,
         ...(path === '/faq'
           ? [
               {
@@ -144,7 +150,7 @@ export default function SeoHead({ title: titleProp, description: descProp, path:
     return () => {
       // keep meta on unmount for SPA; optional cleanup omitted so refresh/HMR keeps tags
     }
-  }, [titleProp, descProp, pathProp])
+  }, [titleProp, descProp, pathProp, extraSchema])
 
   return null
 }
