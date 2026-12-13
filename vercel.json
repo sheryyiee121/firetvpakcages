@@ -2,6 +2,11 @@
   "buildCommand": "npm run build",
   "outputDirectory": "out",
   "framework": "vite",
+  "redirects": [
+    { "source": "/refund", "destination": "/terms", "permanent": true },
+    { "source": "/refund-policy", "destination": "/terms", "permanent": true },
+    { "source": "/refunds-policy", "destination": "/terms", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/((?!assets/).*)",

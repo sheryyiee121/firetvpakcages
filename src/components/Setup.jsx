@@ -51,6 +51,23 @@ export default function Setup() {
                         </div>
                     ))}
                 </div>
+
+                <div className="mt-16 max-w-3xl mx-auto space-y-6 text-slate-700 text-base leading-relaxed">
+                    <h2 className="text-2xl font-bold text-[#0A2540]">Fire Stick IPTV setup for UK customers</h2>
+                    <p>
+                        Amazon Fire TV Stick and Fire TV Stick 4K users should first connect the device to a stable 5 GHz Wi-Fi network or Ethernet adapter. A broadband speed of at least 25 Mbps is recommended for reliable 4K streaming, while 8K playback may require faster local internet speeds.
+                    </p>
+                    <h3 className="text-xl font-bold text-[#0A2540]">Logging in with Xtream or M3U details</h3>
+                    <p>
+                        After ordering, we send the login method approved for your IPTV player. Enter the server address, username and password exactly as shown, or add the supplied M3U playlist URL. Restart the app once after the first login so the channel list and electronic programme guide can finish loading.
+                    </p>
+                    <h3 className="text-xl font-bold text-[#0A2540]">Buffering, 4K and Sky Glass</h3>
+                    <p>
+                        If a stream buffers, use Wi-Fi signal testing, restart the router and Fire Stick, and close unused apps. Sky Glass and Smart TV customers can use the same approved player and account details, subject to the device limit on the selected plan. Review our{' '}
+                        <a href="/pricing" className="text-blue-600 hover:underline">IPTV package options</a>
+                        {' '}or contact support if you need help choosing a plan for multiple devices.
+                    </p>
+                </div>
             </div>
         </section>
     )

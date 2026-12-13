@@ -31,8 +31,28 @@ export default function About() {
           </p>
           <p>
             Refunds, if the service does not work, are described in our{' '}
-            <a href="/refund-policy" className="text-blue-600 hover:underline">terms and refund policy</a>
+            <a href="/terms#refund" className="text-blue-600 hover:underline">terms and refund policy</a>
             . How we handle personal data is in our{' '}
+            <a href="/privacy" className="text-blue-600 hover:underline">privacy policy</a>
+            .
+          </p>
+          <h2 className="text-2xl font-bold text-[#0A2540] pt-4">What we offer</h2>
+          <p>
+            Our IPTV plans are designed for UK households that want live TV, sports, films, series and on-demand entertainment on compatible Amazon Fire TV devices, Sky Glass televisions and Smart TVs. Package options are available for single-device use and larger households with multiple simultaneous screens.
+          </p>
+          <h2 className="text-2xl font-bold text-[#0A2540] pt-4">How Quick TV Packages works</h2>
+          <p>
+            Choose a plan on our{' '}
+            <a href="/pricing" className="text-blue-600 hover:underline">Firestick and Sky Glass IPTV pricing page</a>
+            , then contact us through WhatsApp or email. We confirm the plan and payment, provide subscription details, and help with installation on compatible devices. Our{' '}
+            <a href="/setup" className="text-blue-600 hover:underline">step-by-step setup guide</a>
+            {' '}covers the basic Fire TV Stick process, while our support team can help with account activation and app configuration.
+          </p>
+          <h2 className="text-2xl font-bold text-[#0A2540] pt-4">UK support and honest terms</h2>
+          <p>
+            We provide support by phone, WhatsApp and email. Before purchasing, customers should review the plan&apos;s device limit, internet requirements and available features. The full 15-day refund process is explained in the{' '}
+            <a href="/terms#refund" className="text-blue-600 hover:underline">refund section of our terms</a>
+            . We handle contact information according to our{' '}
             <a href="/privacy" className="text-blue-600 hover:underline">privacy policy</a>
             .
           </p>

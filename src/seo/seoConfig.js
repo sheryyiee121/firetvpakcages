@@ -37,6 +37,18 @@ export const RESEARCH_KEYWORDS = [
 
 /** Service / intent keywords — natural SEO, not stuffing */
 export const SERVICE_KEYWORDS = [
+  // Search Console queries
+  'iptv subscription for firestick',
+  'sky glass firestick subscription price',
+  'firestick packages',
+  'best sky glass iptv',
+  'sky glass firestick',
+  'firestick subscriptions',
+  'sky glass iptv uk',
+  'iptv firestick uk',
+  'iptv stick',
+  'firestick service',
+
   // Core IPTV UK
   'IPTV UK',
   'IPTV packages UK',
