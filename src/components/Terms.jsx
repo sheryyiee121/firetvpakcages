@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import SeoHead from './SeoHead'
+import { SITE_NAME } from '../seo/seoConfig'
 
 const LAST_UPDATED = '14 October 2026'
 
@@ -7,7 +7,7 @@ const sections = [
     {
         heading: '1. About these terms',
         paragraphs: [
-            'These terms apply to your purchase and use of the IPTV subscription service sold by Quick TV Packages ("we", "us"). By placing an order, you agree to them.',
+            `These terms apply to your purchase and use of the IPTV subscription service sold by ${SITE_NAME} ("we", "us"). By placing an order, you agree to them.`,
         ],
     },
     {
@@ -85,12 +85,6 @@ export default function Terms() {
 
     return (
         <main className="relative bg-white pt-32 pb-24">
-            <SeoHead
-                title="Terms & Conditions | Quick TV Packages"
-                description="Terms and conditions for Quick TV Packages IPTV subscriptions, including our 15-day refund policy if the service does not work."
-                path="/terms"
-            />
-
             <article className="max-w-3xl mx-auto px-6 sm:px-8">
                 <h1 className="text-3xl sm:text-4xl font-black text-[#0A2540] mb-3 leading-tight">Terms &amp; Conditions</h1>
                 <p className="text-slate-500 text-sm mb-10">Last updated: {LAST_UPDATED}</p>

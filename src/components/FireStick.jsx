@@ -111,12 +111,11 @@ export default function FireStick() {
             </a>
 
             {/* Mini features */}
-            <div className="grid grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {[
                 { icon: Monitor, value: '4K/8K', label: 'Ultra HD' },
                 { icon: Wifi, value: '28,000+', label: 'Channels' },
-                { icon: Headphones, value: '24/7', label: 'Support' },
-                { icon: Zap, value: '99.9%', label: 'Uptime' },
+                { icon: Headphones, value: 'UK', label: 'Support' },
               ].map((stat, i) => (
                 <div key={i} className="card card-hover text-center p-5">
                   <stat.icon size={20} className="text-blue-600 mx-auto mb-3" />

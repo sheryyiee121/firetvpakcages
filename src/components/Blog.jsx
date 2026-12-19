@@ -34,11 +34,6 @@ function BlogCard({ post }) {
           {post.title}
         </h3>
         <p className="text-slate-500 text-sm leading-relaxed mb-4">{post.desc}</p>
-        <div className="flex flex-wrap gap-1.5 mb-5">
-          {post.keywords.slice(0, 3).map((kw) => (
-            <span key={kw} className="text-[10px] text-blue-700 bg-blue-500/10 px-2 py-0.5 shape-chip">{kw}</span>
-          ))}
-        </div>
         <a
           href={`/blog/${post.slug}`}
           className="inline-flex items-center gap-2 text-blue-600 text-sm font-bold group-hover:gap-3 transition-all"
@@ -60,12 +55,12 @@ export default function Blog() {
           <div className="eyebrow mb-6">
             <span className="text-blue-600 text-xs font-bold uppercase tracking-widest">IPTV UK Blog & Guides</span>
           </div>
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#0A2540] mb-5">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#0A2540] mb-5">
             IPTV Packages{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-500">UK Guides</span>
-          </h2>
+          </h1>
           <p className="text-slate-500 max-w-2xl mx-auto text-lg">
-            Expert guides on IPTV packages UK, FIFA World Cup 2026 streaming, Amazon Fire Stick setup, Sky Glass, Sky Sports IPTV, and premium subscriptions for UK viewers.
+            Practical articles on subscription terms, device compatibility, picture formats and streaming setup for UK viewers.
           </p>
         </div>
 

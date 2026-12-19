@@ -131,8 +131,7 @@ export default function Hero() {
             {[
               { value: '4K/8K', label: 'Ultra HD', highlight: true },
               { value: '28,000+', label: 'Live Channels', highlight: false },
-              { value: '24/7', label: 'UK Support', highlight: false },
-              { value: '99.9%', label: 'Uptime', highlight: false },
+              { value: 'UK', label: 'Support', highlight: false },
             ].map((s, i) => (
               <div key={i} className="text-center">
                 <div className={`text-3xl sm:text-4xl font-black ${s.highlight ? 'text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-sky-400' : 'text-white'}`}>{s.value}</div>

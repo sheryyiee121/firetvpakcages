@@ -1,17 +1,15 @@
-import SeoHead from './SeoHead'
+import { SITE_NAME } from '../seo/seoConfig'
 
 export default function About() {
   return (
     <main className="relative bg-white pt-32 pb-24">
-      <SeoHead />
-
       <article className="max-w-3xl mx-auto px-6 sm:px-8">
-        <h1 className="text-3xl sm:text-4xl font-black text-[#0A2540] mb-3 leading-tight">About Quick TV Packages</h1>
+        <h1 className="text-3xl sm:text-4xl font-black text-[#0A2540] mb-3 leading-tight">About {SITE_NAME}</h1>
         <p className="text-slate-500 text-sm mb-10">UK IPTV for Firestick, Sky Glass and Smart TVs</p>
 
         <div className="space-y-6 text-slate-700 text-base leading-relaxed">
           <p>
-            Quick TV Packages supplies IPTV subscriptions for viewers in the United Kingdom. We help customers watch live TV, sports, films and on-demand titles on devices they already own — including Amazon Fire Stick, Fire TV Stick 4K, Sky Glass and other Smart TVs.
+            {SITE_NAME} supplies IPTV subscriptions for viewers in the United Kingdom. We help customers use compatible Amazon Fire TV devices, Sky Glass televisions and Smart TVs.
           </p>
           <p>
             Plans, prices and device limits are listed on our{' '}
@@ -40,7 +38,7 @@ export default function About() {
           <p>
             Our IPTV plans are designed for UK households that want live TV, sports, films, series and on-demand entertainment on compatible Amazon Fire TV devices, Sky Glass televisions and Smart TVs. Package options are available for single-device use and larger households with multiple simultaneous screens.
           </p>
-          <h2 className="text-2xl font-bold text-[#0A2540] pt-4">How Quick TV Packages works</h2>
+          <h2 className="text-2xl font-bold text-[#0A2540] pt-4">How {SITE_NAME} works</h2>
           <p>
             Choose a plan on our{' '}
             <a href="/pricing" className="text-blue-600 hover:underline">Firestick and Sky Glass IPTV pricing page</a>

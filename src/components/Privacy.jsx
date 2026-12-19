@@ -1,12 +1,10 @@
-import SeoHead from './SeoHead'
+import { SITE_NAME } from '../seo/seoConfig'
 
 const LAST_UPDATED = '13 November 2026'
 
 export default function Privacy() {
   return (
     <main className="relative bg-white pt-32 pb-24">
-      <SeoHead />
-
       <article className="max-w-3xl mx-auto px-6 sm:px-8">
         <h1 className="text-3xl sm:text-4xl font-black text-[#0A2540] mb-3 leading-tight">Privacy Policy</h1>
         <p className="text-slate-500 text-sm mb-10">Last updated: {LAST_UPDATED}</p>
@@ -15,7 +13,7 @@ export default function Privacy() {
           <section>
             <h2 className="text-xl font-bold text-[#0A2540] mb-3">1. Who we are</h2>
             <p>
-              This policy explains how Quick TV Packages uses information when you visit{' '}
+              This policy explains how {SITE_NAME} uses information when you visit{' '}
               <a href="https://www.yalotvpackages.store/" className="text-blue-600 hover:underline">yalotvpackages.store</a>
               {' '}or contact us about an IPTV subscription.
             </p>

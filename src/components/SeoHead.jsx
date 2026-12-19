@@ -6,8 +6,6 @@ import {
   SEO_DESCRIPTION,
   OG_IMAGE,
   PAGE_SEO,
-  keywordsMetaContent,
-  ALL_SEO_KEYWORDS,
 } from '../seo/seoConfig'
 import { blogPosts } from '../data/blogPosts'
 import { faqs } from '../data/faqs'
@@ -44,7 +42,6 @@ export default function SeoHead({ title: titleProp, description: descProp, path:
 
     document.title = title
     upsertMeta('name', 'description', description)
-    upsertMeta('name', 'keywords', keywordsMetaContent())
     upsertMeta('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1')
     upsertMeta('name', 'author', SITE_NAME)
 
@@ -79,7 +76,6 @@ export default function SeoHead({ title: titleProp, description: descProp, path:
       author: { '@id': `${SITE_URL}/#organization` },
       publisher: { '@id': `${SITE_URL}/#organization` },
       mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
-      keywords: post.keywords.join(', '),
       inLanguage: 'en-GB',
       url: articleUrl,
       }
@@ -111,7 +107,6 @@ export default function SeoHead({ title: titleProp, description: descProp, path:
           description,
           url: canonical,
           isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE_URL}/` },
-          ...(path === '/' ? { keywords: ALL_SEO_KEYWORDS.join(', ') } : {}),
         },
         ...(path === '/blog' ? [{
           '@type': 'Blog',

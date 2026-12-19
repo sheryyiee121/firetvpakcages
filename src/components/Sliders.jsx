@@ -6,32 +6,14 @@ import posterFantasy from '../assets/poster-fantasy.jpg';
 import posterOcean from '../assets/poster-ocean.jpg';
 
 const movieSlides = [
-    { src: posterNeon, label: "Wonka" },
-    { src: posterSpace, label: "Barbie" },
-    { src: posterFantasy, label: "Friends" },
-    { src: posterOcean, label: "Oppenheimer" },
-    { src: posterNeon, label: "Shrek" },
-    { src: posterSpace, label: "The Batman" },
-    { src: posterFantasy, label: "Spider-Man" },
-    { src: posterOcean, label: "The Marvels" }
-];
-
-const sportsSlides = [
-    { src: movieSlides[0].src, label: "CBS SPORTS" },
-    { src: movieSlides[1].src, label: "UFC PACK" },
-    { src: movieSlides[2].src, label: "beIN SPORTS" },
-    { src: movieSlides[3].src, label: "ESPN+ PACK" },
-    { src: movieSlides[4].src, label: "SPORTS PACK" },
-    { src: movieSlides[5].src, label: "Discovery" },
-    { src: movieSlides[6].src, label: "LA LIGA" },
-    { src: movieSlides[7].src, label: "DIRECTV SPORTS" }
-];
-
-const stats = [
-    { value: "6 Years", sub: "In Business" },
-    { value: "+5,400", sub: "Clients" },
-    { value: "+150,000", sub: "Films & Series" },
-    { value: "+22,000", sub: "Channels" }
+    posterNeon,
+    posterSpace,
+    posterFantasy,
+    posterOcean,
+    posterNeon,
+    posterSpace,
+    posterFantasy,
+    posterOcean,
 ];
 
 export default function Sliders() {
@@ -134,18 +116,6 @@ export default function Sliders() {
           color: #2563EB;
         }
 
-        .seo-hidden {
-          position: absolute;
-          width: 1px;
-          height: 1px;
-          padding: 0;
-          margin: -1px;
-          overflow: hidden;
-          clip: rect(0, 0, 0, 0);
-          white-space: nowrap;
-          border: 0;
-        }
-
         .movie-card {
           flex-shrink: 0;
           width: 170px;
@@ -171,84 +141,36 @@ export default function Sliders() {
           object-fit: cover;
         }
 
-        .stats-bar {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 48px;
-          flex-wrap: wrap;
-          padding: 50px 24px 10px;
-          max-width: 900px;
-          margin: 0 auto;
-        }
-
-        .stat-item {
-          text-align: center;
-        }
-
-        .stat-value {
-          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-          font-size: clamp(26px, 3.5vw, 38px);
-          font-weight: 900;
-          color: #0A2540;
-          line-height: 1.2;
-        }
-
-        .stat-sub {
-          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-          font-size: 13px;
-          color: #2563EB;
-          letter-spacing: 1px;
-          margin-top: 4px;
-        }
-
         @media (max-width: 640px) {
           .sport-card { width: 130px; height: 90px; }
           .movie-card { width: 140px; height: 210px; }
-          .stats-bar  { gap: 28px; }
         }
       `}</style>
             <section className="sliders-section" aria-label="Premium Firestick Packages and IPTV Subscriptions">
 
-                {/* Visually hidden text specifically for SEO indexing of target keywords */}
-                <div className="seo-hidden">
-                    <h2>Best Firestick Packages & IPTV Subscription UK</h2>
-                    <p>
-                        Looking for the best UK IPTV deals? Enhance your viewing experience with our premium firestick packages and top-rated IPTV subscription. Enjoy over 150,000 VOD titles, live sports, and 22,000+ channels in 4K quality effortlessly.
-                    </p>
-                </div>
-
                 <div className="slider-track-wrapper">
                     <div className="slider-track scroll-right">
-                        {[...movieSlides, ...movieSlides, ...movieSlides, ...movieSlides].map((m, i) => (
+                        {[...movieSlides, ...movieSlides, ...movieSlides, ...movieSlides].map((src, i) => (
                             <div key={i} className="movie-card">
-                                <img src={m.src} alt={`${m.label} - included in premium firestick packages`} loading="lazy" />
+                                <img src={src} alt="" loading="lazy" decoding="async" />
                             </div>
                         ))}
                     </div>
                 </div>
                 <h2 className="vod-heading">
-                    +150,000 <span>latest VOD</span> titles available <br />
+                    <span>Movies and series</span> for compatible devices <br />
                     <span style={{ fontSize: '15px', color: '#64748B', fontWeight: 'normal', display: 'block', marginTop: '10px' }}>
-                        Get the Best UK IPTV Subscription with our Premium Packages
+                        Content availability depends on your plan, app and location.
                     </span>
                 </h2>
                 <div className="slider-track-wrapper">
                     <div className="slider-track scroll-left">
-                        {[...movieSlides, ...movieSlides, ...movieSlides, ...movieSlides].map((m, i) => (
+                        {[...movieSlides, ...movieSlides, ...movieSlides, ...movieSlides].map((src, i) => (
                             <div key={i} className="movie-card">
-                                <img src={m.src} alt={`${m.label} - best uk iptv`} loading="lazy" />
+                                <img src={src} alt="" loading="lazy" decoding="async" />
                             </div>
                         ))}
                     </div>
-                </div>
-                <div className="stats-bar">
-                    {stats.map((s) => (
-                        <div key={s.sub} className="stat-item">
-                            <div className="stat-value">{s.value}</div>
-                            <div className="stat-sub">{s.sub}</div>
-                        </div>
-                    ))}
                 </div>
             </section>
         </>

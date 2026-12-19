@@ -39,7 +39,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-[#94A3B8] text-sm leading-relaxed max-w-xs">
-              The UK's leading IPTV provider with 28,000+ live channels in 4K & 8K quality. Compatible with Amazon Firestick, Sky Glass & all Smart TVs.
+              Firestick and Sky Glass streaming packages for compatible devices. Check current plan details for supported content, apps and picture quality.
             </p>
           </div>
 
