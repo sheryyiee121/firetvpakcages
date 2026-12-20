@@ -57,7 +57,7 @@ export default function Contact() {
             </p>
             <div className="space-y-6">
               {[
-                { icon: Phone, label: 'WhatsApp / Phone', value: '+44 7346 378897', href: 'tel:+447346378897' },
+                { icon: Phone, label: 'WhatsApp / Phone', value: '+44 7425 302788', href: 'tel:+447425302788' },
                 { icon: Mail, label: 'Email', value: 'lumonstudios2026@gmail.com', href: 'mailto:lumonstudios2026@gmail.com' },
                 { icon: MapPin, label: 'Location', value: 'United Kingdom', href: null },
               ].map((item, i) => (

@@ -84,8 +84,8 @@ export default function Footer() {
             <h4 className="text-white font-bold mb-5 text-xs uppercase tracking-[0.2em]">Contact</h4>
             <ul className="space-y-3.5">
               <li>
-                <a href="tel:+447346378897" className="flex items-center gap-2.5 text-[#94A3B8] hover:text-blue-300 transition-colors text-sm font-medium">
-                  <Phone size={14} /> +44 7346 378897
+                <a href="tel:+447425302788" className="flex items-center gap-2.5 text-[#94A3B8] hover:text-blue-300 transition-colors text-sm font-medium">
+                  <Phone size={14} /> +44 7425 302788
                 </a>
               </li>
               <li>

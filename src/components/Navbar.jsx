@@ -55,8 +55,8 @@ export default function Navbar() {
               className="w-full bg-white border-b border-slate-200/70"
             >
               <div className="max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12 py-2 flex justify-end gap-6 text-xs text-slate-500">
-                <a href="tel:+447346378897" className="flex items-center gap-1.5 hover:text-blue-600 transition-colors">
-                  <Phone size={11} /> +44 7346 378897
+                <a href="tel:+447425302788" className="flex items-center gap-1.5 hover:text-blue-600 transition-colors">
+                  <Phone size={11} /> +44 7425 302788
                 </a>
                 <a href="mailto:lumonstudios2026@gmail.com" className="flex items-center gap-1.5 hover:text-blue-600 transition-colors">
                   <Mail size={11} /> lumonstudios2026@gmail.com
