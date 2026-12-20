@@ -22,7 +22,7 @@ export default function About() {
             We are based around serving UK customers. For help, use the{' '}
             <a href="/contact" className="text-blue-600 hover:underline">contact form</a>
             , WhatsApp or phone on{' '}
-            <a href="tel:+447307389955" className="text-blue-600 hover:underline">+44 7307389955</a>
+            <a href="tel:+447346378897" className="text-blue-600 hover:underline">+44 7346 378897</a>
             , or email{' '}
             <a href="mailto:lumonstudios2026@gmail.com" className="text-blue-600 hover:underline">lumonstudios2026@gmail.com</a>
             .
