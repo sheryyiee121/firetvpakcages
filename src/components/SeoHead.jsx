@@ -1,14 +1,9 @@
 import { useEffect } from 'react'
 import {
-  SITE_URL,
   SITE_NAME,
-  SEO_TITLE,
-  SEO_DESCRIPTION,
   OG_IMAGE,
-  PAGE_SEO,
 } from '../seo/seoConfig'
-import { blogPosts } from '../data/blogPosts'
-import { faqs } from '../data/faqs'
+import { getSeoMetadata, createSeoJsonLd } from '../seo/seoMetadata'
 
 function upsertMeta(attrName, key, content) {
   let el = document.querySelector(`meta[${attrName}="${key}"]`)
@@ -32,24 +27,20 @@ function upsertLink(rel, href) {
 
 export default function SeoHead({ title: titleProp, description: descProp, path: pathProp, extraSchema = [] } = {}) {
   useEffect(() => {
-    const path = pathProp || window.location.pathname.replace(/\/$/, '') || '/'
-    const page = PAGE_SEO[path]
-    const title = titleProp || page?.title || SEO_TITLE
-    const description = descProp || page?.description || SEO_DESCRIPTION
-    const canonicalPath =
-      path === '/refund' || path === '/refund-policy' || path === '/refunds-policy' ? '/terms' : path
-    const canonical = canonicalPath === '/' ? `${SITE_URL}/` : `${SITE_URL}${canonicalPath}`
+    const path = pathProp || window.location.pathname
+    const metadata = getSeoMetadata(path, titleProp, descProp)
+    const { canonical, title, description, image, blogPost } = metadata
 
     document.title = title
     upsertMeta('name', 'description', description)
     upsertMeta('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1')
     upsertMeta('name', 'author', SITE_NAME)
 
-    upsertMeta('property', 'og:type', 'website')
+    upsertMeta('property', 'og:type', blogPost ? 'article' : 'website')
     upsertMeta('property', 'og:url', canonical)
     upsertMeta('property', 'og:title', title)
     upsertMeta('property', 'og:description', description)
-    upsertMeta('property', 'og:image', OG_IMAGE)
+    upsertMeta('property', 'og:image', image || OG_IMAGE)
     upsertMeta('property', 'og:image:width', '1200')
     upsertMeta('property', 'og:image:height', '800')
     upsertMeta('property', 'og:image:alt', title)
@@ -59,79 +50,13 @@ export default function SeoHead({ title: titleProp, description: descProp, path:
     upsertMeta('name', 'twitter:card', 'summary_large_image')
     upsertMeta('name', 'twitter:title', title)
     upsertMeta('name', 'twitter:description', description)
-    upsertMeta('name', 'twitter:image', OG_IMAGE)
+    upsertMeta('name', 'twitter:image', image || OG_IMAGE)
     upsertMeta('name', 'twitter:image:alt', title)
+    if (blogPost) {
+      upsertMeta('property', 'article:published_time', blogPost.date)
+    }
 
     upsertLink('canonical', canonical)
-
-    const blogSchemas = blogPosts.map((post) => {
-      const articleUrl = `${SITE_URL}/blog/${post.slug}`
-      return {
-      '@type': 'BlogPosting',
-      '@id': `${articleUrl}#article`,
-      headline: post.title,
-      description: post.desc,
-      image: post.img,
-      datePublished: post.date,
-      author: { '@id': `${SITE_URL}/#organization` },
-      publisher: { '@id': `${SITE_URL}/#organization` },
-      mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
-      inLanguage: 'en-GB',
-      url: articleUrl,
-      }
-    })
-
-    const jsonLd = {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'WebSite',
-          name: SITE_NAME,
-          url: `${SITE_URL}/`,
-          description: SEO_DESCRIPTION,
-          inLanguage: 'en-GB',
-          publisher: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` },
-        },
-        {
-          '@type': 'Organization',
-          '@id': `${SITE_URL}/#organization`,
-          name: SITE_NAME,
-          url: `${SITE_URL}/`,
-          description: SEO_DESCRIPTION,
-          areaServed: { '@type': 'Country', name: 'United Kingdom' },
-        },
-        {
-          '@type': 'WebPage',
-          '@id': `${canonical}#webpage`,
-          name: title,
-          description,
-          url: canonical,
-          isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE_URL}/` },
-        },
-        ...(path === '/blog' ? [{
-          '@type': 'Blog',
-          name: 'IPTV Packages UK Guides',
-          description: 'UK IPTV guides for Fire Stick, Sky Glass, Sky Sports, and premium streaming packages.',
-          url: `${SITE_URL}/blog`,
-          inLanguage: 'en-GB',
-          blogPost: blogSchemas,
-        }] : []),
-        ...(path.startsWith('/blog/') ? blogSchemas.filter((article) => article.url === canonical) : []),
-        ...extraSchema,
-        ...(path === '/faq'
-          ? [
-              {
-                '@type': 'FAQPage',
-                mainEntity: faqs.map((item) => ({
-                  '@type': 'Question',
-                  name: item.q,
-                  acceptedAnswer: { '@type': 'Answer', text: item.a },
-                })),
-              },
-            ]
-          : []),
-      ],
-    }
 
     let script = document.getElementById('seo-jsonld')
     if (!script) {
@@ -140,7 +65,7 @@ export default function SeoHead({ title: titleProp, description: descProp, path:
       script.type = 'application/ld+json'
       document.head.appendChild(script)
     }
-    script.textContent = JSON.stringify(jsonLd)
+    script.textContent = JSON.stringify(createSeoJsonLd(metadata, extraSchema))
 
     return () => {
       // keep meta on unmount for SPA; optional cleanup omitted so refresh/HMR keeps tags

@@ -8,6 +8,15 @@
     { "source": "/refunds-policy", "destination": "/terms", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/pricing", "destination": "/pricing/index.html" },
+    { "source": "/setup", "destination": "/setup/index.html" },
+    { "source": "/faq", "destination": "/faq/index.html" },
+    { "source": "/blog", "destination": "/blog/index.html" },
+    { "source": "/blog/:slug", "destination": "/blog/:slug/index.html" },
+    { "source": "/contact", "destination": "/contact/index.html" },
+    { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/terms", "destination": "/terms/index.html" },
+    { "source": "/privacy", "destination": "/privacy/index.html" },
     {
       "source": "/((?!assets/).*)",
       "destination": "/index.html"

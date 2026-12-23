@@ -1,68 +1,53 @@
 export const SITE_URL = 'https://www.yalotvpackages.store'
 export const SITE_NAME = 'Firestick Packages Store UK'
 
-export const SEO_TITLE = 'Firestick IPTV Packages UK | Fire TV & Sky Glass'
+export const SEO_TITLE = 'Firestick IPTV Packages UK | 4K & 8K Streaming'
 
 export const SEO_DESCRIPTION =
-  'Compare Firestick IPTV package options in the UK, including device compatibility, subscription terms, setup guidance and support.'
+  'Compare Firestick IPTV packages in the UK, with 28,000+ live channels, 4K/8K options, Fire TV Stick and Sky Glass compatibility, prices and setup.'
 
 export const OG_IMAGE =
   'https://images.unsplash.com/photo-1593784991095-a205069470b6?w=1200&q=80'
 
 export const PAGE_SEO = {
   '/pricing': {
-    title: 'Firestick IPTV Packages UK Pricing | Sky Glass',
+    title: 'Firestick IPTV Prices UK | Fire TV & Sky Glass Plans',
     description:
-      'Compare Firestick package prices, subscription lengths and device limits. Check current plan details for Fire TV Stick and Sky Glass compatibility.',
+      'Compare Firestick IPTV plans: £19 monthly, £49 for 6 months, and £69 or £89 yearly. Check device compatibility, features and terms.',
   },
   '/blog': {
-    title: 'Firestick and IPTV Guides for UK Viewers',
+    title: 'UK IPTV Guides | Firestick, Sky Glass & Subscriptions',
     description:
-      'Practical guides to Firestick subscriptions, package terms, Sky Glass compatibility and streaming device setup in the UK.',
+      'Read practical UK guides to Firestick IPTV, Sky Glass compatibility, streaming setup, subscription prices and service terms.',
   },
   '/setup': {
-    title: 'Fire Stick Setup Guide UK | Fire TV Stick',
+    title: 'Fire Stick IPTV Setup Guide UK | Fire TV & Sky Glass',
     description:
-      'Learn the basic steps for setting up a Fire TV Stick and checking app and service compatibility.',
+      'Follow our UK setup guide for Fire TV Stick and compatible devices. Check app installation, service login, connection needs and Sky Glass compatibility.',
   },
   '/faq': {
-    title: 'Firestick IPTV FAQ UK | Devices and Support',
+    title: 'Firestick IPTV FAQ UK | Devices, Plans & Setup',
     description:
-      'Answers about Firestick devices, subscriptions, compatibility, setup and support.',
+      'Answers to common questions about Firestick IPTV plans, supported devices, setup, subscription terms and customer support.',
   },
   '/contact': {
-    title: `Contact ${SITE_NAME} | UK Support`,
+    title: `Contact ${SITE_NAME} | Firestick IPTV Support`,
     description:
-      `Contact ${SITE_NAME} for help with device compatibility, package terms, setup or an existing subscription.`,
+      `Contact ${SITE_NAME} about Firestick IPTV, device compatibility, package terms, setup or an existing subscription.`,
   },
   '/about': {
-    title: `About ${SITE_NAME} | Firestick Packages UK`,
+    title: `About ${SITE_NAME} | Firestick IPTV UK`,
     description:
-      `Learn about ${SITE_NAME}, the devices we support and how to review package and subscription terms.`,
+      `Learn about ${SITE_NAME}, supported streaming devices, package options and how to review subscription terms.`,
   },
   '/terms': {
     title: `Terms & Conditions | ${SITE_NAME}`,
     description:
-      `Terms for using ${SITE_NAME} subscription services, including ordering, device limits, availability and refunds.`,
-  },
-  '/refund': {
-    title: `Refund Policy | ${SITE_NAME}`,
-    description:
-      `Review the refund terms for ${SITE_NAME} subscriptions.`,
-  },
-  '/refund-policy': {
-    title: `Refund Policy | ${SITE_NAME}`,
-    description:
-      `Review the refund terms for ${SITE_NAME} subscriptions.`,
-  },
-  '/refunds-policy': {
-    title: `Refund Policy | ${SITE_NAME}`,
-    description:
-      `Review the refund terms for ${SITE_NAME} subscriptions.`,
+      `Read the terms for ${SITE_NAME} subscriptions, including ordering, device limits, availability and refund requests.`,
   },
   '/privacy': {
     title: `Privacy Policy | ${SITE_NAME}`,
     description:
-      `Read how ${SITE_NAME} handles information submitted through the website, WhatsApp and analytics tools.`,
+      `Read how ${SITE_NAME} collects, uses and protects information submitted through the website, WhatsApp and analytics tools.`,
   },
 }

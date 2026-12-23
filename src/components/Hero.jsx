@@ -94,11 +94,11 @@ export default function Hero() {
           </div>
 
           <h1 className="text-5xl sm:text-6xl lg:text-[5.5rem] font-black text-white leading-[1.02] mb-6">
-            Stream Your{' '}
+            Firestick IPTV in the UK:{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-400 to-blue-300">
-              Favorites
+              4K/8K
             </span>
-            ,<br />Your Way.
+            {' '}Streaming
           </h1>
 
           <p className="text-[#CBD5E1] text-lg sm:text-xl max-w-xl mb-10 leading-relaxed">
